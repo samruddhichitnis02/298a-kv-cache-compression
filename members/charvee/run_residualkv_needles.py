@@ -15,12 +15,13 @@ This script does the same experiment with that code:
 Results go to results/many/ in the same format as harness/run_needles.py, so harness/sprint/make_tables.py
 reads them with the other methods. Rerunning skips documents already done.
 
-NOT YET RUN ON A GPU. It was written from the authors' generation code (deltakv/get_chat_api.py,
-`manual_generate`), which accepts an existing cache. Two things to check on the first run:
-  - Step 2 passes the authors' compressed cache to `copy.deepcopy`. If that fails, the cache type is not
-    copyable and this approach needs their help or a different one.
-  - With `--per-task 2`, the scores should be far above zero. If every answer is empty or wrong, the
-    question is probably not being attached to the cached document correctly.
+Each question goes into the cached document one token at a time (see `answer`). Appending it as one
+multi-token chunk, as the authors' `manual_generate` does, makes ResidualKV's cache return an empty answer
+(<|eot_id|> at once), even with nothing compressed. That was checked on the lab RTX 5090 on November 30:
+the same question scored 1.00 in one pass (document + question together), 0.00 when appended as a chunk,
+and 1.00 when appended token by token, both uncompressed and at ratio 0.9. Single-token steps are the path
+every generated token takes, and in exact arithmetic they give the same result as a chunk; they only add
+a few hundredths of a second per question token, which `first_token_s` includes.
 """
 
 import argparse
@@ -44,18 +45,32 @@ from run_residualkv import BASE_CONFIG, COMPRESSOR, import_deltakv, tensor_bytes
 OUT_DIR = REPO / "results" / "many"
 
 
-class NoBos:
-    """The tokenizer, but reporting no BOS token, so the authors' code does not put one before a question."""
+@torch.no_grad()
+def answer(model, tokenizer, cache, text, max_new_tokens, stop):
+    """Greedy answer to `text` from `cache`, feeding `text` in one token at a time (see the module notes).
 
-    def __init__(self, tokenizer):
-        self._tokenizer = tokenizer
-        self.bos_token = None
-
-    def __call__(self, *args, **kwargs):
-        return self._tokenizer(*args, **kwargs)
-
-    def __getattr__(self, name):
-        return getattr(self._tokenizer, name)
+    Returns the answer, the seconds until the first answer token is chosen, and the seconds after that.
+    """
+    device = model.device
+    ids = tokenizer(text, add_special_tokens=False, return_tensors="pt").input_ids.to(device)
+    start = time.perf_counter()
+    for i in range(ids.shape[1]):
+        out = model(input_ids=ids[:, i:i + 1], past_key_values=cache, use_cache=True, logits_to_keep=1)
+        cache = out.past_key_values
+    next_id = int(out.logits[0, -1].argmax())
+    torch.cuda.synchronize()
+    first_token_s = time.perf_counter() - start
+    tokens = []
+    while next_id not in stop and len(tokens) < max_new_tokens:
+        tokens.append(next_id)
+        if len(tokens) == max_new_tokens:
+            break
+        out = model(input_ids=torch.tensor([[next_id]], device=device), past_key_values=cache,
+                    use_cache=True, logits_to_keep=1)
+        cache, next_id = out.past_key_values, int(out.logits[0, -1].argmax())
+    torch.cuda.synchronize()
+    decode_s = time.perf_counter() - start - first_token_s
+    return tokenizer.decode(tokens, skip_special_tokens=True), first_token_s, decode_s
 
 
 def split_template(tokenizer, context):
@@ -112,7 +127,6 @@ def main():
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
     tokenizer.padding_side = "left"
-    no_bos = NoBos(tokenizer)
     stop = model.generation_config.eos_token_id
     stop = stop if isinstance(stop, list) else [stop]
     cfg = model.config
@@ -132,16 +146,17 @@ def main():
                                            max_new_tokens=1, do_sample=False, eos_token_id=stop)
                 torch.cuda.synchronize()
                 prefill_s = time.perf_counter() - start
-                # 2. every question from its own copy of that cache
+                # 2. every question from its own copy of that cache (the copy is timed as part of the question)
                 for question in example["questions"]:
                     asked = time.perf_counter()
-                    text = manual_generate(model, no_bos, question["question"] + suffix + question["answer_prefix"],
-                                           past_key_values=copy.deepcopy(cache), return_kv_cache=False,
-                                           max_new_tokens=example["max_new_tokens"], do_sample=False,
-                                           eos_token_id=stop)
-                    torch.cuda.synchronize()
+                    copied = copy.deepcopy(cache)
+                    copy_s = time.perf_counter() - asked
+                    text, first_token_s, decode_s = answer(
+                        model, tokenizer, copied, question["question"] + suffix + question["answer_prefix"],
+                        example["max_new_tokens"], set(stop))
+                    del copied
                     answers.append(text)
-                    timings.append({"first_token_s": None, "decode_s": round(time.perf_counter() - asked, 4)})
+                    timings.append({"first_token_s": round(copy_s + first_token_s, 4), "decode_s": round(decode_s, 4)})
             except torch.cuda.OutOfMemoryError:
                 torch.cuda.empty_cache()
                 oom, answers = True, [""] * len(example["questions"])
@@ -153,9 +168,6 @@ def main():
                    "seconds": round(time.perf_counter() - start, 2),
                    "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)}
             if not oom:
-                # per-question time here covers the whole answer; first_token_s is filled so the shared tables can add it
-                for t in timings:
-                    t["first_token_s"] = 0.0
                 measured = tensor_bytes(cache)
                 row.update({"context_tokens": tokens, "prefill_s": round(prefill_s, 4), "pack_s": 0.0,
                             "question_timings": timings,
