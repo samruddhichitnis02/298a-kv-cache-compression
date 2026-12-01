@@ -1,6 +1,6 @@
 # TriAttention on Llama-3.1-8B-Instruct (Samruddhi)
 
-Draft report section for DATA 298A. The numbers come from the committed files in `results/triattention/longbench/` and `results/comparison/`. Samruddhi's own write-ups are in `members/samruddhi/` (README, RESULTS, COMPARISON, FLAWS). **A re-run with a corrected calibration is pending; see §4.**
+Draft report section for DATA 298A. The numbers come from the committed files in `results/triattention/longbench/` and `results/comparison/`. Samruddhi's own write-ups are in `members/samruddhi/experiments/02_wsl_flashattention_old_calibration/` (README, RESULTS, COMPARISON, FLAWS). **A re-run with a corrected calibration is pending; see §4.**
 
 ## 1. Method
 
@@ -65,7 +65,7 @@ Most of the scoring code follows the authors' code closely. The calibration does
 - Only the calibration changes. Head combining is kept as is, so any difference is due to the calibration alone.
 - The Nov 10 results stay in the repo, and both sets will be reported.
 
-Until the re-run is done, the measured flaws in `members/samruddhi/FLAWS.md` (large drops even at 25%, collapse on retrieval) should be read as flaws of *this calibration*, not proven flaws of the method.
+Until the re-run is done, the measured flaws in `members/samruddhi/experiments/02_wsl_flashattention_old_calibration/FLAWS.md` (large drops even at 25%, collapse on retrieval) should be read as flaws of *this calibration*, not proven flaws of the method.
 
 ## 5. Limitations
 
