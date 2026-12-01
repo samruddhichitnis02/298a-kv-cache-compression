@@ -25,8 +25,11 @@ run() {
     python "$@" || { echo "!!! FAILED: python $*"; FAILED=$((FAILED + 1)); }
 }
 
-# TriAttention uses the recalibrated statistics once Samruddhi's rerun has produced them.
-tri_stats() { if [ -f "$STATS" ]; then echo "--triattention-stats $STATS"; fi; }
+# TriAttention uses its original calibration, the one behind the hybrid (point 1) and timing (point 3)
+# results, so all four points describe the same TriAttention. The train-split recalibration scored 3 to 4
+# points lower on the 800 records (results/triattention/longbench_trainsplit_calibration). To run a point
+# with it instead: TRI_RECAL=1 bash harness/sprint/run_point.sh <point>, and keep those results apart.
+tri_stats() { if [ "${TRI_RECAL:-}" = "1" ] && [ -f "$STATS" ]; then echo "--triattention-stats $STATS"; fi; }
 
 longbench() {   # longbench <output folder> <args...>
     local out="$1"; shift
