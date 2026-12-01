@@ -189,22 +189,7 @@ TriAttention scores lower than most other methods. The other methods' numbers co
 
 ---
 
-## 6. Honest notes
-
-- **The computer setup was different** between the two runs (Linux through WSL2 on Nov 10, the lab computer in Docker on Nov 26, with slightly different software versions). Part of the difference could come from that, not only from the calibration.
-- **We used TriAttention differently from its authors.** They delete words again and again *while the model writes a long answer* (mostly for maths problems). We delete words *once*, after the model reads the document, so all team methods are tested the same way. TriAttention may work better in its original setting.
-- **We still combine the model's internal "heads" differently from the paper** (we average them; the paper keeps a word if any head wants it). This was not changed in the redo, on purpose, so that only the calibration changed.
-- The memory numbers are **calculated** from what is kept, not measured on the graphics card.
-
-## 7. What could be tried next
-
-1. Combine the heads the way the paper does, and test again.
-2. Test TriAttention in its original setting: deleting words while the model writes a long answer.
-3. Look more closely at why the model picks "Paragraph 30", for example by keeping fewer of the last words.
-
----
-
-## 8. Where everything is
+## 6. Where everything is
 
 | Path | What it is |
 |:---|:---|
