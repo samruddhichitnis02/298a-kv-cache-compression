@@ -17,7 +17,7 @@ REPO = Path(__file__).resolve().parents[2]
 FULL_GB_PER_TOKEN = 2 * 32 * 8 * 128 * 2 / 1e9     # Llama-3.1-8B in bf16: keys and values, all layers
 WORKING_GB = 2.0                                   # GPU memory left free for activations in the session count
 NAMES = {"none": "Full cache", "snapkv": "SnapKV", "kvzip": "KVzip", "restorekv": "RestoreKV", "rdkv": "RDKV",
-         "triattention": "TriAttention"}
+         "triattention": "TriAttention", "residualkv": "ResidualKV"}
 
 
 def rows_of(path):
