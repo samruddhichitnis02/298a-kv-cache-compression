@@ -226,6 +226,9 @@ def main():
     parser.add_argument("--memory-budget", type=float, default=None,
                         help="with --pack-bits: packed document cache as a fraction of the full cache; "
                              "sets the press's eviction ratio per document (replaces --compression-ratio)")
+    parser.add_argument("--hold-unpacked", action="store_true",
+                        help="with --pack-bits: unpack the cache once per question instead of at every decoding "
+                             "step; fast decoding, and the cache is small only between questions")
     parser.add_argument("--rdkv-packed", action="store_true",
                         help="rdkv: store each layer in real packed buffers and report their measured size")
     parser.add_argument("--rdkv-bitset", default=None,
@@ -265,7 +268,10 @@ def main():
     setting = f"budget{args.memory_budget}" if args.memory_budget is not None else str(ratio)
     if policy:
         setting = f"adaptive{policy['budget']}"
-    mode = (f"_pack{args.pack_bits}" if args.pack_bits else "") + ("_timing" if args.timing else "")
+    if args.hold_unpacked and not args.pack_bits:
+        parser.error("--hold-unpacked needs --pack-bits")
+    mode = ((f"_pack{args.pack_bits}" if args.pack_bits else "") + ("_hold" if args.hold_unpacked else "")
+            + ("_timing" if args.timing else ""))
     if args.rdkv_bitset:
         mode += "_bits" + args.rdkv_bitset.replace(",", "-")
     if args.rdkv_packed:
@@ -344,7 +350,7 @@ def main():
             served = None
             if warm:
                 serve.serve(pipe, press, context, [question], answer_prefix, 2, args.pack_bits,
-                            args.memory_budget, args.chunk_prefill)
+                            args.memory_budget, args.chunk_prefill, args.hold_unpacked)
                 warm = False
             for d in range(n_gpus):
                 torch.cuda.reset_peak_memory_stats(d)
@@ -354,7 +360,7 @@ def main():
                 if use_driver:
                     runs = [serve.serve(pipe, press, context, [question], answer_prefix,
                                         longbench.MAX_NEW_TOKENS[record["task"]], args.pack_bits,
-                                        args.memory_budget, args.chunk_prefill)
+                                        args.memory_budget, args.chunk_prefill, args.hold_unpacked)
                             for _ in range(args.timing_repeats if args.timing else 1)]
                     served = runs[0]
                     prediction = served["answers"][0]
@@ -461,6 +467,9 @@ def main():
                 row["eviction_ratio"] = served["eviction_ratio"]
                 if served["packed"]:
                     row["pack_bits"] = args.pack_bits
+                    row["hold_unpacked"] = args.hold_unpacked
+                    if served.get("packed"):
+                        row["unpacked_cache_gb"] = round(served["packed"]["unpacked_bytes"] / 1e9, 6)
                     row["kv_cache_gb"] = row["kv_cache_gb_measured"]  # packed runs report what is really stored
                     row["kept_pairs_share"] = round(served["packed"]["kept_slots"] / served["packed"]["total_slots"], 4)
                 if args.press.startswith("turboquant_"):

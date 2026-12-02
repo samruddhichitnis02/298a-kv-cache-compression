@@ -115,6 +115,8 @@ Each row gets a `timing` block, the median over `--timing-repeats` runs (default
 
 The last two rows of the table, `document_cache_gb_measured`, `peak_gpu_gb` and `model_gpu_gb`, are fields of the row itself, next to `timing`, not inside it.
 
+- **Sessions per GPU, measured.** `python harness/capacity.py --press snapkv --compression-ratio 0.9 --length 8192` keeps adding one user's document cache after another until the next one no longer fits, then answers one question while all of them are held. Takes `--pack-bits` and `--memory-budget` like the other runners. Writes `results/capacity/*.json` with `sessions_that_fit` and the memory after each session. Use it next to the calculated session count, which has to assume the working memory.
+- **Two ways to serve a packed cache.** By default a packed cache is unpacked at every decoding step and the unpacked copy is never kept: the cache stays small all the time and decoding is slow. With `--hold-unpacked` it is unpacked once when a question arrives and that copy is dropped when the answer is done: decoding runs at normal speed, the unpacking cost lands in `first_token_s`, and the cache is small only between questions (`unpacked_cache_gb` is what is held while answering). Both give the same answers. Files get `_hold` in their name.
 - **Compression overhead** is your method's `prefill_s` minus the full cache's `prefill_s` on the same record. Run `--press none --timing` once on the same machine.
 - **Measured memory without packing** is the full size for presses that only hide pairs. That is the honest number: say "simulated" for those, or pack them.
 - Run all timing on one machine. `seconds` in a timing row covers all repeats.
