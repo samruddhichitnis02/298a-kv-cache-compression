@@ -164,3 +164,27 @@ def test_eviction_ratio_hits_the_byte_budget(bits, budget):
         assert used <= budget * full
     else:
         assert abs(used / full - budget) < 0.01
+
+
+def test_hold_unpacked_gives_the_same_logits_and_drops_the_copy_after_the_answer():
+    """Unpacking once per question must decode exactly like unpacking at every step."""
+    model = tiny_model()
+    with torch.no_grad():
+        cache = prefilled(model)
+        hide_pairs(model)
+        pack_cache(model, cache, bits=4)
+        every_step = decode_logits(model, cache, 96)
+
+        cache = prefilled(model)
+        hide_pairs(model)
+        stats = pack_cache(model, cache, bits=4, hold_unpacked=True)
+        lengths = [cache.get_seq_length(i) for i in range(len(cache))]
+        once = decode_logits(model, cache, 96)
+        assert all(layer._awake is not None for layer in cache.layers)
+        for layer, length in zip(cache.layers, lengths):
+            layer.crop(length)
+        assert all(layer._awake is None for layer in cache.layers)
+        again = decode_logits(model, cache, 96)
+    clear_masks(model)
+    assert stats["hold_unpacked"] and stats["unpacked_bytes"] > stats["packed_bytes"]
+    assert torch.equal(every_step, once) and torch.equal(once, again)
