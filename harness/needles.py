@@ -53,6 +53,15 @@ def ruler_score(prediction, answers):
     return sum(answer.lower() in prediction for answer in answers) / len(answers)
 
 
+def score(example, question, prediction):
+    """Score one answer. Needle questions: the share of planted values found. Questions taken from
+    LongBench (harness/real_many.py) keep their task's own metric."""
+    if example.get("longbench_task"):
+        import longbench
+        return longbench.score(example["longbench_task"], prediction, question["answers"])
+    return ruler_score(prediction, question["answers"])
+
+
 def held_out_ids():
     ids = set()
     for path in SPLIT_FILES:
