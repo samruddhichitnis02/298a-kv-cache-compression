@@ -123,3 +123,34 @@ def test_evaluate_copes_with_a_task_missing_from_one_half():
         runs[setting][ids[0]] = {**runs[setting][ids[0]], "task": "lonely"}
     result = adaptive.evaluate(runs, records, "0.7", clusters=4, repeats=3)
     assert result["per_task_held_out"] > 0
+
+
+def test_real_documents_group_the_questions_of_one_document():
+    import real_many
+
+    def record(i, task, context, question):
+        prompt = f"Read this.\n\n{context}\n\nQuestion: {question}\nAnswer:"
+        return {"record_id": f"{task}_{i:03d}", "task": task, "context": context, "prompt": prompt,
+                "answers": [f"answer {i}"], "split": "train"}
+
+    story, meeting, short = (("Once upon a time. " * 30).strip(), ("Speaker A: hello. " * 30).strip(),
+                             ("A short tale. " * 30).strip())
+    records = ([record(i, "narrativeqa", story, f"q{i}?") for i in (3, 1, 2, 0, 4)]
+               + [record(i, "qmsum", meeting, f"q{i}?") for i in range(4)]
+               + [record(i, "narrativeqa", short, f"q{i}?") for i in (10, 11)]        # too few questions
+               + [record(i, "hotpotqa", story, f"q{i}?") for i in range(6)])          # not a chosen task
+    examples = real_many.build(records, max_questions=4)
+    assert [(e["id"], len(e["questions"])) for e in examples] == [("real_narrativeqa_0", 4), ("real_qmsum_0", 4)]
+    first = examples[0]
+    assert [q["record_id"] for q in first["questions"]] == [f"narrativeqa_{i:03d}" for i in range(4)]
+    assert first["context"].endswith("Once upon a time.") and "Question" not in first["context"]
+    assert first["questions"][2]["question"] == "\n\nQuestion: q2?\nAnswer:"
+    assert first["max_new_tokens"] == 128 and examples[1]["max_new_tokens"] == 512
+
+
+def test_score_uses_the_longbench_metric_for_real_documents():
+    question = {"answers": ["the red house"]}
+    assert needles.score({"task": "many"}, {"answers": ["1234567"]}, "It is 1234567.") == 1.0
+    real = {"task": "narrativeqa", "longbench_task": "narrativeqa"}
+    assert needles.score(real, question, "The red house.") == 1.0
+    assert 0 < needles.score(real, question, "a red barn") < 1

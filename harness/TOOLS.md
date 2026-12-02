@@ -137,6 +137,18 @@ Tasks: `single`, `multikey`, `multivalue`, `multiquery` (one question each) and 
 - **Long documents.** `--chunk-prefill N` feeds the document in pieces so it fits in memory. It gives the same answers as one pass (checked on the small model, with and without KVzip). It works for `none`, `kvzip` and `restorekv`. SnapKV, TriAttention and RDKV compress inside the prefill pass and need the whole document at once, so their limit is whatever fits on the GPU.
 - `--pack-bits` and `--memory-budget` work here too.
 
+### Many questions on real documents
+
+The needle documents are synthetic. `harness/real_many.py` builds the same test from LongBench documents that come with several questions: 20 NarrativeQA stories and 33 QMSum meetings, 378 questions, 4 to 15 per document. Each answer is scored with the task's LongBench metric.
+
+```bash
+python harness/real_many.py                      # writes data/real_many/needles_32768.jsonl
+python harness/run_needles.py --length 32768 --data-dir data/real_many --tasks narrativeqa,qmsum \
+    --press kvzip --compression-ratio 0.9 --output-dir results/many_real
+```
+
+`harness/sprint/run_many_extra.sh` runs every method on these documents, and then the needle documents at budgets of 5% and 2.5%.
+
 ## Tables for the report
 
 ```bash
