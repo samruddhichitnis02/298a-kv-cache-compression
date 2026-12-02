@@ -33,8 +33,9 @@ many() {   # many <length> <args...>
 }
 
 python - <<'PY'
-import torch, transformers, kvpress
-print("torch", torch.__version__, "| transformers", transformers.__version__, "| kvpress", kvpress.__version__,
+from importlib.metadata import version
+import torch
+print("torch", torch.__version__, "| transformers", version("transformers"), "| kvpress", version("kvpress"),
       "|", torch.cuda.get_device_name(0) if torch.cuda.is_available() else "no GPU")
 if not torch.__version__.startswith("2.7.1"):
     print("!!! torch is not 2.7.1. Timing will not match the team's other runs. Stop and reinstall with the pinned line.")
