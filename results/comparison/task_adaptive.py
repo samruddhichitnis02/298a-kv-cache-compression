@@ -44,6 +44,8 @@ METHODS = {
     "snapkv": ("SnapKV", "restorekv", "snapkv"),
     "triattention": ("TriAttention", "triattention", "triattention"),
 }
+# TriAttention's results with the train-split calibration, the team's main TriAttention setup.
+TRIATTENTION = "results/triattention/longbench_trainsplit_calibration"
 BUDGET_METHODS = ["restorekv", "kvzip", "rdkv", "snapkv", "triattention"]  # run at all four ratios
 UNIT = 0.02  # GB step of the allocation table
 REPEATS = 20
@@ -66,7 +68,7 @@ RULE_FAMILIES = [
     ("KVzip", "keep ratio", ratios(RESTOREKV, "kvzip"), ["0.9", "0.8"]),
     ("RDKV", "bit budget", ratios("results/rdkv/longbench", "rdkv"), ["0.9", "0.8"]),
     ("SnapKV", "keep ratio", ratios(RESTOREKV, "snapkv"), ["0.9", "0.8"]),
-    ("TriAttention", "keep ratio", ratios("results/triattention/longbench", "triattention"), ["0.9", "0.8"]),
+    ("TriAttention", "keep ratio", ratios(TRIATTENTION, "triattention"), ["0.9", "0.8"]),
     ("RestoreKV with quantization", "keep ratio and bit-width (16, 4 or 2)",
      ratios(RESTOREKV, "restorekv") + [result(RESTOREKV, f"restorekv_{b}bit", r) for b in (4, 2) for r in ("0.9", "0.95")],
      ["restorekv_4bit@0.95", "restorekv_4bit@0.9"]),
@@ -84,6 +86,8 @@ def memory(row):
 
 def run_file(method, ratio):
     _, folder, tag = METHODS[method]
+    if method == "triattention":
+        return REPO / TRIATTENTION / f"Llama-3.1-8B-Instruct_{tag}_{ratio}.jsonl"
     return REPO / "results" / folder / "longbench" / f"Llama-3.1-8B-Instruct_{tag}_{ratio}.jsonl"
 
 
@@ -247,7 +251,7 @@ def main():
            "validation results, where gains level off between 16 and 32 types.",
            "- Memory is the computed cache size (document plus uncompressed question), not measured GPU memory.",
            "- ResidualKV and TurboQuant are in Part 3 only: their memory does not line up with the four ratios.",
-           "- TriAttention uses the Nov 10 calibration, which likely understates the method.", ""]
+           "- TriAttention uses the calibration on LongBench train-split text; its first runs (five repeated sentences) are in results/triattention/longbench.", ""]
 
     (OUT / "TASK_ADAPTIVE.md").write_text("\n".join(md), encoding="utf-8")
     json.dump({"full_cache": {"score": full_score, "categories": full_cat}, "by_task_type": part1,

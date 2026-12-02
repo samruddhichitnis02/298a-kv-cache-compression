@@ -71,12 +71,12 @@
      "Code": -3.7161162412344666
     },
     "triattention": {
-     "Single-doc QA": -25.850440874179395,
-     "Multi-doc QA": -16.58480378149243,
-     "Summarization": -7.2748568446528346,
-     "Few-shot": -13.355497297431597,
-     "Synthetic": -31.5625,
-     "Code": -4.299307403511413
+     "Single-doc QA": -26.88220435971618,
+     "Multi-doc QA": -22.225624770826002,
+     "Summarization": -7.786718981382862,
+     "Few-shot": -16.061844616569246,
+     "Synthetic": -51.03409090909091,
+     "Code": -2.052826542293616
     }
    },
    "best": {
@@ -148,12 +148,12 @@
      "Code": -2.2258101439142806
     },
     "triattention": {
-     "Single-doc QA": -24.406571041068336,
-     "Multi-doc QA": -16.853145959647502,
-     "Summarization": -5.948271025312042,
-     "Few-shot": -11.303133779965897,
-     "Synthetic": -23.183333333333334,
-     "Code": -5.970862322022867
+     "Single-doc QA": -22.420979168853535,
+     "Multi-doc QA": -17.438500810546838,
+     "Summarization": -5.617829716391434,
+     "Few-shot": -11.867520038925356,
+     "Synthetic": -50.84659090909091,
+     "Code": -5.107795177285489
     }
    },
    "best": {
@@ -207,12 +207,12 @@
      "Code": 0.3418179239627577
     },
     "triattention": {
-     "Single-doc QA": -18.46877098573331,
-     "Multi-doc QA": -14.513331680608562,
-     "Summarization": -3.9682196474310736,
-     "Few-shot": -9.704454132456839,
-     "Synthetic": -7.4715909090909065,
-     "Code": -1.9209384821543765
+     "Single-doc QA": -15.687646990747055,
+     "Multi-doc QA": -12.74303653576099,
+     "Summarization": -3.4291152138212766,
+     "Few-shot": -10.726781695506837,
+     "Synthetic": -39.0,
+     "Code": -2.610314488780851
     }
    },
    "best": {
@@ -266,12 +266,12 @@
      "Code": 1.3083410089751268
     },
     "triattention": {
-     "Single-doc QA": -16.71987002843528,
-     "Multi-doc QA": -13.756558938137879,
-     "Summarization": -3.062170030599024,
-     "Few-shot": -9.08547933961696,
-     "Synthetic": -7.0340909090909065,
-     "Code": -0.8038888808173539
+     "Single-doc QA": -15.308936039056771,
+     "Multi-doc QA": -11.784789771631871,
+     "Summarization": -3.0665495664565476,
+     "Few-shot": -10.150187457461534,
+     "Synthetic": -35.0625,
+     "Code": -0.7037245569046462
     }
    },
    "best": {
@@ -487,51 +487,51 @@
   },
   "triattention@0.9": {
    "budget_pct": 11.362084296245762,
-   "fixed": 33.100538672666396,
-   "held_out": 36.69758760969491,
-   "upper_bound": 37.82606369961179,
-   "held_out_memory_vs_fixed_pct": 100.1613640489652,
+   "fixed": 29.96919463215324,
+   "held_out": 31.427688073313192,
+   "upper_bound": 32.89109478935711,
+   "held_out_memory_vs_fixed_pct": 99.70142382903677,
    "choice": {
     "2wikimqa": "0.9",
-    "gov_report": "0.9",
-    "hotpotqa": "0.95",
+    "gov_report": "0.95",
+    "hotpotqa": "0.9",
     "lcc": "0.75",
-    "multi_news": "0.75",
-    "multifieldqa_en": "0.75",
+    "multi_news": "0.8",
+    "multifieldqa_en": "0.8",
     "musique": "0.95",
     "narrativeqa": "0.95",
     "passage_count": "0.95",
-    "passage_retrieval_en": "0.8",
-    "qasper": "0.75",
+    "passage_retrieval_en": "0.75",
+    "qasper": "0.8",
     "qmsum": "0.95",
     "repobench-p": "0.95",
     "samsum": "0.9",
-    "trec": "0.8",
+    "trec": "0.75",
     "triviaqa": "0.95"
    }
   },
   "triattention@0.8": {
    "budget_pct": 21.2110025069488,
-   "fixed": 37.79381171063601,
-   "held_out": 37.276326024748386,
-   "upper_bound": 39.341721992699604,
-   "held_out_memory_vs_fixed_pct": 98.5126711009985,
+   "fixed": 34.52937532539287,
+   "held_out": 34.38984938061077,
+   "upper_bound": 36.016594000537935,
+   "held_out_memory_vs_fixed_pct": 97.7932100976343,
    "choice": {
-    "2wikimqa": "0.9",
+    "2wikimqa": "0.75",
     "gov_report": "0.8",
-    "hotpotqa": "0.95",
+    "hotpotqa": "0.75",
     "lcc": "0.75",
     "multi_news": "0.75",
     "multifieldqa_en": "0.75",
     "musique": "0.75",
     "narrativeqa": "0.8",
     "passage_count": "0.75",
-    "passage_retrieval_en": "0.8",
+    "passage_retrieval_en": "0.75",
     "qasper": "0.75",
-    "qmsum": "0.75",
-    "repobench-p": "0.75",
-    "samsum": "0.75",
-    "trec": "0.8",
+    "qmsum": "0.9",
+    "repobench-p": "0.95",
+    "samsum": "0.8",
+    "trec": "0.75",
     "triviaqa": "0.95"
    }
   }
@@ -637,24 +637,24 @@
    "target": "0.9",
    "records": 800,
    "memory_gb_mean": 0.154232,
-   "fixed": 33.10053867266641,
-   "adaptive_held_out": 36.27991465154052,
-   "per_task_held_out": 36.67135583567461,
-   "per_task_upper_bound": 37.82606369961179,
-   "adaptive_memory_vs_fixed": 0.9978330939753097,
-   "adaptive_gain_sd": 0.366825606816518,
+   "fixed": 29.96919463215324,
+   "adaptive_held_out": 31.06217662372719,
+   "per_task_held_out": 31.14058715975205,
+   "per_task_upper_bound": 32.891094789357105,
+   "adaptive_memory_vs_fixed": 1.0027550216556873,
+   "adaptive_gain_sd": 0.27037424817513306,
    "repeats": 20
   },
   "TriAttention@0.8": {
    "target": "0.8",
    "records": 800,
    "memory_gb_mean": 0.28792387500000016,
-   "fixed": 37.793811710636014,
-   "adaptive_held_out": 37.25368908564523,
-   "per_task_held_out": 37.71282754817096,
-   "per_task_upper_bound": 39.341721992699604,
-   "adaptive_memory_vs_fixed": 0.9213831260085678,
-   "adaptive_gain_sd": 0.43096109983065045,
+   "fixed": 34.52937532539287,
+   "adaptive_held_out": 34.32172831489333,
+   "per_task_held_out": 34.53737319861748,
+   "per_task_upper_bound": 36.016594000537935,
+   "adaptive_memory_vs_fixed": 0.9883189827519521,
+   "adaptive_gain_sd": 0.3607200459980739,
    "repeats": 20
   },
   "RestoreKV with quantization@restorekv_4bit@0.95": {

@@ -97,13 +97,19 @@ def main():
         name = Path(f).stem
         if f == str(BASELINE) or "ruler" in f or "smoke" in f or "followup" in f:
             continue
-        rows = load(f)
+        try:
+            rows = load(f)
+        except KeyError:        # not a LongBench run: needle documents and other formats have no record_id
+            skipped.append((name, 0))
+            continue
         if set(rows) != set(base) or "score" not in next(iter(rows.values())):
             skipped.append((name, len(rows)))
             continue
         family, setting = label(name)
-        if "trainsplit_calibration" in f:
-            setting += ", recalibrated"
+        # TriAttention's main results use the train-split calibration (Dec 2026); the first runs, calibrated
+        # on five repeated sentences, are kept and labelled.
+        if family == "TriAttention" and "trainsplit_calibration" not in f:
+            setting += ", original calibration"
         # RDKV logs its size with quantizer metadata in its own column; use that one.
         kv = [r.get("rdkv_kv_cache_gb", r.get("kv_cache_gb")) for r in rows.values()]
         mem = 100 * (sum(kv) / len(kv)) / base_kv if all(k is not None for k in kv) else None

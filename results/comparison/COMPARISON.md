@@ -12,8 +12,9 @@ Memory = mean computed KV-cache size as a share of the full cache (document + un
 | RestoreKV | 2-bit, ratio 0.95 | 6.4% | 45.01 | -2.71 [-4.44, -1.06] | 0 |
 | RDKV | ratio 0.95 | 6.6% | 38.03 | -9.69 [-11.76, -7.66] | 0 |
 | RestoreKV | ratio 0.95 | 6.4% | 36.13 | -11.58 [-13.90, -9.14] | 0 |
-| TriAttention | ratio 0.95 | 6.4% | 31.41 | -16.31 [-18.62, -14.05] | 0 |
+| TriAttention | ratio 0.95, original calibration | 6.4% | 31.41 | -16.31 [-18.62, -14.05] | 0 |
 | KVzip | ratio 0.95 | 6.4% | 28.32 | -19.40 [-21.70, -17.10] | 0 |
+| TriAttention | ratio 0.95 | 6.4% | 27.40 | -20.32 [-22.55, -18.19] | 0 |
 | SnapKV | ratio 0.95 | 6.4% | 27.24 | -20.48 [-22.69, -18.21] | 0 |
 
 ## About 11%
@@ -21,12 +22,14 @@ Memory = mean computed KV-cache size as a share of the full cache (document + un
 | Method | Setting | Memory | Score | Δ vs full [95% CI] | OOM |
 |---|---|---|---|---|---|
 | RestoreKV | 4-bit, ratio 0.9 | 11.4% | 47.34 | -0.38 [-1.78, +0.96] | 0 |
+| RestoreKV | ratio adaptive0.9 | 11.2% | 44.93 | -2.79 [-4.76, -0.87] | 0 |
 | RestoreKV | 2-bit, ratio 0.9 | 11.4% | 44.70 | -3.02 [-4.72, -1.37] | 0 |
 | RestoreKV | ratio 0.9 | 11.4% | 43.29 | -4.42 [-6.43, -2.38] | 0 |
 | RDKV | ratio 0.9 | 11.6% | 42.58 | -5.14 [-6.83, -3.42] | 0 |
 | KVzip | ratio 0.9 | 11.4% | 41.61 | -6.11 [-8.19, -4.01] | 0 |
-| TriAttention | ratio 0.9 | 11.4% | 33.10 | -14.62 [-17.01, -12.31] | 0 |
+| TriAttention | ratio 0.9, original calibration | 11.4% | 33.10 | -14.62 [-17.01, -12.31] | 0 |
 | SnapKV | ratio 0.9 | 11.4% | 32.64 | -15.08 [-17.34, -12.80] | 0 |
+| TriAttention | ratio 0.9 | 11.4% | 29.97 | -17.75 [-19.79, -15.88] | 0 |
 
 ## About 15%
 
@@ -47,7 +50,8 @@ Memory = mean computed KV-cache size as a share of the full cache (document + un
 | TurboQuant | QJL 3-bit | 21.2% | 44.48 | -3.24 [-4.90, -1.61] | 0 |
 | TurboQuant | QJL 2.5-bit | 19.3% | 39.89 | -7.83 [-9.91, -5.79] | 0 |
 | SnapKV | ratio 0.8 | 21.2% | 38.42 | -9.29 [-11.29, -7.22] | 0 |
-| TriAttention | ratio 0.8 | 21.2% | 37.79 | -9.92 [-11.96, -7.93] | 0 |
+| TriAttention | ratio 0.8, original calibration | 21.2% | 37.79 | -9.92 [-11.96, -7.93] | 0 |
+| TriAttention | ratio 0.8 | 21.2% | 34.53 | -13.19 [-15.33, -11.18] | 0 |
 
 ## About 24-30%
 
@@ -65,7 +69,8 @@ Memory = mean computed KV-cache size as a share of the full cache (document + un
 | TurboQuant | QJL 3.5-bit | 25.5% | 47.25 | -0.47 [-1.75, +0.72] | 0 |
 | RDKV | ratio 0.75 | 26.7% | 47.16 | -0.55 [-1.57, +0.47] | 0 |
 | SnapKV | ratio 0.75 | 26.1% | 39.40 | -8.31 [-10.27, -6.24] | 0 |
-| TriAttention | ratio 0.75 | 26.1% | 38.74 | -8.97 [-10.96, -7.10] | 0 |
+| TriAttention | ratio 0.75, original calibration | 26.1% | 38.74 | -8.97 [-10.96, -7.10] | 0 |
+| TriAttention | ratio 0.75 | 26.1% | 35.69 | -12.03 [-14.12, -9.99] | 0 |
 
 ## Scores by task category
 
@@ -75,16 +80,19 @@ Memory = mean computed KV-cache size as a share of the full cache (document + un
 | RestoreKV | 4-bit, ratio 0.95 | 6.4% | 47.5 | 40.0 | 29.2 | 67.3 | 44.5 | 52.7 |
 | RestoreKV | 2-bit, ratio 0.95 | 6.4% | 39.9 | 34.5 | 28.5 | 67.1 | 50.2 | 54.9 |
 | RestoreKV | ratio 0.95 | 6.4% | 37.2 | 31.7 | 25.9 | 60.2 | 9.0 | 47.4 |
-| TriAttention | ratio 0.95 | 6.4% | 18.1 | 25.0 | 21.4 | 57.5 | 20.7 | 47.6 |
+| TriAttention | ratio 0.95, original calibration | 6.4% | 18.1 | 25.0 | 21.4 | 57.5 | 20.7 | 47.6 |
 | KVzip | ratio 0.95 | 6.4% | 28.9 | 24.9 | 16.1 | 47.9 | 7.0 | 42.8 |
+| TriAttention | ratio 0.95 | 6.4% | 17.1 | 19.4 | 20.9 | 54.8 | 1.2 | 49.8 |
 | SnapKV | ratio 0.95 | 6.4% | 17.4 | 17.0 | 18.3 | 56.5 | 6.0 | 48.2 |
 | RDKV | ratio 0.95 | 6.6% | 27.5 | 29.4 | 23.4 | 67.6 | 32.7 | 49.6 |
+| RestoreKV | ratio adaptive0.9 | 11.2% | 42.4 | 34.9 | 27.6 | 68.4 | 46.0 | 53.5 |
 | RestoreKV | 4-bit, ratio 0.9 | 11.4% | 43.3 | 40.6 | 29.0 | 69.9 | 50.1 | 54.4 |
 | RestoreKV | 2-bit, ratio 0.9 | 11.4% | 39.1 | 35.5 | 27.9 | 67.9 | 48.6 | 53.2 |
 | RestoreKV | ratio 0.9 | 11.4% | 44.3 | 36.8 | 28.3 | 66.8 | 30.0 | 52.0 |
 | KVzip | ratio 0.9 | 11.4% | 39.9 | 39.4 | 27.2 | 61.9 | 28.5 | 51.8 |
-| TriAttention | ratio 0.9 | 11.4% | 19.6 | 24.7 | 22.7 | 59.5 | 29.1 | 45.9 |
+| TriAttention | ratio 0.9, original calibration | 11.4% | 19.6 | 24.7 | 22.7 | 59.5 | 29.1 | 45.9 |
 | SnapKV | ratio 0.9 | 11.4% | 21.6 | 23.0 | 21.1 | 62.5 | 19.1 | 49.7 |
+| TriAttention | ratio 0.9 | 11.4% | 21.6 | 24.1 | 23.0 | 59.0 | 1.4 | 46.8 |
 | RDKV | ratio 0.9 | 11.6% | 33.7 | 35.9 | 25.4 | 70.0 | 40.5 | 52.7 |
 | TurboQuant | QJL 2-bit | 15.0% | 12.1 | 5.5 | 16.7 | 21.1 | 6.5 | 30.1 |
 | TurboQuant | MSE 2.5-bit | 18.5% | 41.3 | 40.6 | 27.7 | 70.2 | 51.3 | 50.5 |
@@ -95,14 +103,16 @@ Memory = mean computed KV-cache size as a share of the full cache (document + un
 | RestoreKV | ratio 0.8 | 21.2% | 46.6 | 40.6 | 29.1 | 68.3 | 49.0 | 55.1 |
 | KVzip | ratio 0.8 | 21.2% | 43.6 | 39.9 | 28.7 | 66.5 | 45.8 | 54.2 |
 | SnapKV | ratio 0.8 | 21.2% | 28.3 | 32.0 | 23.4 | 65.5 | 31.1 | 52.2 |
-| TriAttention | ratio 0.8 | 21.2% | 25.5 | 27.1 | 24.7 | 61.1 | 44.8 | 50.0 |
+| TriAttention | ratio 0.8, original calibration | 21.2% | 25.5 | 27.1 | 24.7 | 61.1 | 44.8 | 50.0 |
+| TriAttention | ratio 0.8 | 21.2% | 28.3 | 28.8 | 25.2 | 60.1 | 13.2 | 49.3 |
 | RDKV | ratio 0.8 | 21.7% | 39.1 | 43.4 | 27.7 | 69.9 | 50.6 | 54.5 |
 | TurboQuant | MSE 3.5-bit | 24.7% | 45.0 | 42.0 | 28.7 | 70.0 | 51.2 | 52.8 |
 | TurboQuant | QJL 3.5-bit | 25.5% | 42.4 | 42.7 | 28.0 | 69.0 | 51.4 | 53.4 |
 | KVzip | ratio 0.75 | 26.1% | 44.8 | 40.6 | 28.7 | 67.7 | 52.0 | 55.0 |
 | RestoreKV | ratio 0.75 | 26.1% | 44.4 | 39.9 | 28.9 | 67.8 | 51.3 | 55.7 |
 | SnapKV | ratio 0.75 | 26.1% | 28.5 | 32.1 | 24.4 | 66.2 | 35.3 | 53.2 |
-| TriAttention | ratio 0.75 | 26.1% | 27.3 | 27.8 | 25.6 | 61.8 | 45.2 | 51.1 |
+| TriAttention | ratio 0.75, original calibration | 26.1% | 27.3 | 27.8 | 25.6 | 61.8 | 45.2 | 51.1 |
+| TriAttention | ratio 0.75 | 26.1% | 28.7 | 29.8 | 25.6 | 60.7 | 17.2 | 51.2 |
 | RDKV | ratio 0.75 | 26.7% | 40.7 | 41.8 | 27.9 | 70.6 | 52.4 | 53.5 |
 | TurboQuant | MSE 4-bit | 27.0% | 45.1 | 41.6 | 28.9 | 69.8 | 51.2 | 51.1 |
 | TurboQuant | QJL 4-bit | 27.4% | 42.3 | 45.8 | 28.4 | 70.5 | 49.2 | 51.5 |
@@ -114,3 +124,5 @@ Memory = mean computed KV-cache size as a share of the full cache (document + un
 ## Notes
 
 Runs are added automatically when their 800-record files are committed. RDKV is a re-implementation (no official code); its memory includes quantizer metadata (`rdkv_kv_cache_gb`). ResidualKV compresses the question with the document. Its 29.6% is measured with the full layers and references simulated at low precision but stored in bf16; packed as in its paper it is about 14% (see members/charvee/docs/CHARVEE_REPORT_CHAPTER.md). TriAttention rows without "recalibrated" use the Nov 10 calibration (five sentences repeated to 4,096 tokens), which the authors advise against; they likely understate the method (see members/samruddhi/docs/SAMRUDDHI_REPORT_CHAPTER.md).
+
+Files skipped because their record IDs do not match the 800-record baseline: Llama-3.1-8B-Instruct_kvzip_budget0.1_pack16 (400 rows), Llama-3.1-8B-Instruct_kvzip_budget0.1_pack2 (400 rows), Llama-3.1-8B-Instruct_kvzip_budget0.1_pack4 (400 rows), Llama-3.1-8B-Instruct_none_0.0_pack2 (400 rows), Llama-3.1-8B-Instruct_none_0.0_pack4 (400 rows), Llama-3.1-8B-Instruct_rdkv_0.9_bits0-16_packed (400 rows), Llama-3.1-8B-Instruct_rdkv_0.9_packed (400 rows), Llama-3.1-8B-Instruct_restorekv_budget0.1_pack16 (400 rows), Llama-3.1-8B-Instruct_restorekv_budget0.1_pack2 (400 rows), Llama-3.1-8B-Instruct_restorekv_budget0.1_pack4 (400 rows), Llama-3.1-8B-Instruct_snapkv_budget0.1_pack16 (400 rows), Llama-3.1-8B-Instruct_snapkv_budget0.1_pack2 (400 rows), Llama-3.1-8B-Instruct_snapkv_budget0.1_pack4 (400 rows), Llama-3.1-8B-Instruct_triattention_budget0.1_pack16 (400 rows), Llama-3.1-8B-Instruct_triattention_budget0.1_pack2 (400 rows), Llama-3.1-8B-Instruct_triattention_budget0.1_pack4 (400 rows), Llama-3.1-8B-Instruct_16384_kvzip_0.9 (0 rows), Llama-3.1-8B-Instruct_16384_none_0.0 (0 rows), Llama-3.1-8B-Instruct_16384_rdkv_0.9 (0 rows), Llama-3.1-8B-Instruct_16384_residualkv_0.9 (0 rows), Llama-3.1-8B-Instruct_16384_restorekv_0.9 (0 rows), Llama-3.1-8B-Instruct_16384_snapkv_0.9 (0 rows), Llama-3.1-8B-Instruct_16384_snapkv_0.9_firstq (0 rows), Llama-3.1-8B-Instruct_16384_triattention_0.9 (0 rows), Llama-3.1-8B-Instruct_32768_kvzip_0.9 (0 rows), Llama-3.1-8B-Instruct_32768_none_0.0 (0 rows), Llama-3.1-8B-Instruct_32768_rdkv_0.9 (0 rows), Llama-3.1-8B-Instruct_32768_residualkv_0.9 (0 rows), Llama-3.1-8B-Instruct_32768_restorekv_0.9 (0 rows), Llama-3.1-8B-Instruct_32768_snapkv_0.9 (0 rows), Llama-3.1-8B-Instruct_32768_snapkv_0.9_firstq (0 rows), Llama-3.1-8B-Instruct_32768_triattention_0.9 (0 rows), Llama-3.1-8B-Instruct_restorekv_0.75 (300 rows), Llama-3.1-8B-Instruct_restorekv_0.8 (300 rows), Llama-3.1-8B-Instruct_restorekv_0.9 (300 rows), Llama-3.1-8B-Instruct_restorekv_0.95 (300 rows)

@@ -38,9 +38,9 @@ Each task was allowed its own ratio of the same method, with total memory held a
 | KVzip | 11.4% | 41.61 | 45.03 (+3.42) | 45.88 (+4.27) |
 | RDKV | 11.6% | 42.58 | 43.82 (+1.24) | 45.66 (+3.08) |
 | SnapKV | 11.4% | 32.64 | 34.74 (+2.10) | 36.47 (+3.83) |
-| TriAttention | 11.4% | 33.10 | 36.70 (+3.60) | 37.83 (+4.73) |
+| TriAttention | 11.4% | 29.97 | 31.43 (+1.46) | 32.89 (+2.92) |
 
-- **At about 11% memory every method gains**, by 1.2 to 3.6 points on held-out records.
+- **At about 11% memory every method gains**, by 1.2 to 3.4 points on held-out records.
 - **At about 21% memory the gain disappears.** Held-out changes range from -0.5 to +1.0 points, because every method is already close to the full cache there.
 - **The allocation is consistent across methods.** Passage retrieval gets the most or second-most memory under every method. NarrativeQA, QMSum and TriviaQA get the least under every method.
 
@@ -54,9 +54,9 @@ A deployed system does not know the task. The rule in `harness/adaptive.py` uses
 | KVzip | 11.4% | 41.61 | 44.32 (+2.71 ± 0.66) | 44.50 |
 | RDKV | 11.6% | 42.58 | 44.07 (+1.49 ± 0.47) | 44.25 |
 | SnapKV | 11.4% | 32.64 | 34.86 (+2.23 ± 0.45) | 34.90 |
-| TriAttention | 11.4% | 33.10 | 36.28 (+3.18 ± 0.37) | 36.67 |
+| TriAttention | 11.4% | 29.97 | 31.06 (+1.09 ± 0.27) | 31.14 |
 
-- **At about 11% memory the rule gains 1.5 to 3.2 points for all five methods,** at the same average memory.
+- **At about 11% memory the rule gains 1.1 to 2.7 points for all five methods,** at the same average memory.
 - **It does as well as knowing the task.** The last two columns differ by at most 0.4 points. The prompt text carries enough to tell the content types apart.
 - **The gain is at least three times its spread across splits,** so it is not an accident of one split.
 
@@ -68,7 +68,7 @@ A deployed system does not know the task. The rule in `harness/adaptive.py` uses
 | RestoreKV with quantization | keep ratio and bit-width | 11.4% | 47.34 | 46.82 (-0.52 ± 0.48) | 47.72 |
 | TurboQuant (MSE) | bit setting | 20.8% | 47.90 | 47.06 (-0.84 ± 0.39) | 47.72 |
 | ResidualKV | rebuild ratio | 29.6% | 47.59 | 47.75 (+0.16 ± 0.12) | 47.72 |
-| RestoreKV, KVzip, RDKV, SnapKV, TriAttention | keep ratio | about 21% | 37.79 to 47.63 | -0.54 to +0.39 | 47.72 |
+| RestoreKV, KVzip, RDKV, SnapKV, TriAttention | keep ratio | about 21% | 34.53 to 47.63 | -0.43 to +0.39 | 47.72 |
 
 - **When a fixed setting is already within about a point of the full cache, adapting gains nothing,** and can lose up to a point because the rule is fitted on a few hundred records. That covers 4-bit RestoreKV, TurboQuant and ResidualKV at every memory level we ran.
 - **At about 21% memory no method gains reliably.** RestoreKV, KVzip and RDKV are already close to the full cache there. SnapKV and TriAttention are not, but adapting does not help them there either; we have not found out why.
@@ -95,4 +95,4 @@ Findings 3 and 4 fit and score the rule on halves of the validation records. For
 - Finding 2 uses one split and Findings 3 and 4 use 20, so their held-out per-task numbers differ slightly.
 - The rule uses text statistics only. A signal from the method itself, such as how concentrated its importance scores are, has not been tried.
 - Memory is computed, not measured on the GPU.
-- TriAttention uses the Nov 10 calibration, which likely understates the method.
+- TriAttention uses the calibration on LongBench train-split text, the team's main TriAttention setup. Its first runs, calibrated on five repeated sentences, scored 3 to 4 points higher, almost all on passage retrieval; with those the rule gained +3.18 ± 0.37 at 11% memory.

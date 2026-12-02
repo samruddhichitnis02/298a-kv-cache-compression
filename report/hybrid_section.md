@@ -70,4 +70,4 @@ Score by task type at 10% measured memory: eviction only, then the best hybrid.
 - One budget, 10%. We did not test whether the hybrid's advantage holds at 5% or 20%.
 - "Measured" means the bytes of the stored cache. While the model decodes, the packed cache is unpacked for attention, so peak GPU memory during decoding is higher than the stored size. The serving section reports peak memory and the unpacking cost.
 - The TurboQuant and ResidualKV sizes are calculated, not measured from packed buffers, and come from earlier runs.
-- TriAttention uses the first calibration. Its rows will change when the rerun with the corrected calibration is in.
+- TriAttention's rows use its first calibration (five repeated sentences). The team's main TriAttention setup is now the train-split calibration, which scores 3 to 4 points lower on eviction only; the three TriAttention runs are being repeated with it.
