@@ -187,6 +187,21 @@ Each teammate tested a different method on the same 800 documents. Average score
 
 TriAttention scores lower than most other methods. The other methods' numbers come from the team table in `results/comparison/COMPARISON.md`.
 
+### Very long documents: finding one hidden fact (Dec 1)
+
+We also hid a fact inside very long documents (about 32,000 and 64,000 words) and asked the model to find it. Each setup keeps 10% of the words. 80 documents per setup. Higher is better:
+
+| Method | 32,000 words | 64,000 words |
+|:---|:---:|:---:|
+| No compression | 98.8 | 99.4 |
+| RestoreKV | 97.5 | 91.2 |
+| KVzip | 94.4 | 87.5 |
+| RDKV | 61.9 | crashed |
+| SnapKV | 15.6 | 15.9 |
+| **TriAttention** | **5.3** | **14.7** |
+
+TriAttention does badly here. It picks which words to keep **before** the question is asked, so the hidden fact is usually deleted. Details: [`experiments/04_lab_docker_long_documents/`](experiments/04_lab_docker_long_documents/README.md).
+
 ---
 
 ## 6. Where everything is
@@ -204,5 +219,6 @@ TriAttention scores lower than most other methods. The other methods' numbers co
 | `experiments/01_windows_no_flashattention/` | Early tests and the crash investigation. |
 | `experiments/02_wsl_flashattention_old_calibration/` | First full run (Nov 10): results, charts, comparison, list of flaws. |
 | `experiments/03_lab_docker_new_calibration/` | The redo (Nov 25-26): results, logs, and the run script. |
+| `experiments/04_lab_docker_long_documents/` | The hidden-fact test on very long documents (Dec 1): smoke test, real run, logs. |
 
 Team-level copies of the results: `results/triattention/longbench/` (first run) and `results/triattention/longbench_trainsplit_calibration/` (redo).
