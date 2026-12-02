@@ -188,3 +188,11 @@ def test_hold_unpacked_gives_the_same_logits_and_drops_the_copy_after_the_answer
     clear_masks(model)
     assert stats["hold_unpacked"] and stats["unpacked_bytes"] > stats["packed_bytes"]
     assert torch.equal(every_step, once) and torch.equal(once, again)
+
+
+def test_capacity_stops_before_the_gpu_is_full():
+    import capacity
+
+    gb = 1e9
+    assert capacity.room_for_another(free_bytes=6 * gb, building_bytes=4 * gb, headroom_bytes=1 * gb)
+    assert not capacity.room_for_another(free_bytes=4.5 * gb, building_bytes=4 * gb, headroom_bytes=1 * gb)
