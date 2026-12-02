@@ -18,7 +18,7 @@ Full cache: Single-doc QA 44.0, Multi-doc QA 41.6, Summarization 28.7, Few-shot 
 | KVzip | 6.4% | -15.0 | -16.7 | -12.6 | -22.9 | -45.2 | -9.1 |
 | RDKV | 6.6% | -16.5 | -12.2 | -5.2 | **-3.2** | -19.6 | -2.3 |
 | SnapKV | 6.4% | -26.6 | -24.5 | -10.4 | -14.4 | -46.2 | -3.7 |
-| TriAttention | 6.4% | -25.9 | -16.6 | -7.3 | -13.4 | -31.6 | -4.3 |
+| TriAttention | 6.4% | -26.9 | -22.2 | -7.8 | -16.1 | -51.0 | -2.1 |
 
 ### Ratio 0.9 (about 11% of the full cache)
 
@@ -30,7 +30,7 @@ Full cache: Single-doc QA 44.0, Multi-doc QA 41.6, Summarization 28.7, Few-shot 
 | KVzip | 11.4% | -4.1 | -2.2 | -1.4 | -8.9 | -23.8 | -0.1 |
 | RDKV | 11.6% | -10.2 | -5.7 | -3.3 | **-0.9** | -11.7 | +0.8 |
 | SnapKV | 11.4% | -22.4 | -18.6 | -7.5 | -8.3 | -33.2 | -2.2 |
-| TriAttention | 11.4% | -24.4 | -16.9 | -5.9 | -11.3 | -23.2 | -6.0 |
+| TriAttention | 11.4% | -22.4 | -17.4 | -5.6 | -11.9 | -50.8 | -5.1 |
 
 ### Ratio 0.8 (about 21% of the full cache)
 
@@ -40,7 +40,7 @@ Full cache: Single-doc QA 44.0, Multi-doc QA 41.6, Summarization 28.7, Few-shot 
 | KVzip | 21.2% | -0.4 | -1.6 | +0.0 | -4.4 | -6.5 | +2.3 |
 | RDKV | 21.7% | -4.9 | **+1.9** | -0.9 | **-0.9** | **-1.7** | +2.6 |
 | SnapKV | 21.2% | -15.7 | -9.6 | -5.2 | -5.3 | -21.1 | +0.3 |
-| TriAttention | 21.2% | -18.5 | -14.5 | -4.0 | -9.7 | -7.5 | -1.9 |
+| TriAttention | 21.2% | -15.7 | -12.7 | -3.4 | -10.7 | -39.0 | -2.6 |
 
 ### Ratio 0.75 (about 26% of the full cache)
 
@@ -50,7 +50,7 @@ Full cache: Single-doc QA 44.0, Multi-doc QA 41.6, Summarization 28.7, Few-shot 
 | KVzip | 26.1% | **+0.8** | -1.0 | +0.0 | -3.2 | -0.3 | +3.1 |
 | RDKV | 26.7% | -3.3 | **+0.2** | -0.8 | **-0.3** | **+0.1** | +1.6 |
 | SnapKV | 26.1% | -15.5 | -9.5 | -4.2 | -4.7 | -16.9 | +1.3 |
-| TriAttention | 26.1% | -16.7 | -13.8 | -3.1 | -9.1 | -7.0 | -0.8 |
+| TriAttention | 26.1% | -15.3 | -11.8 | -3.1 | -10.2 | -35.1 | -0.7 |
 
 ## Part 2. Budget by task
 
@@ -66,8 +66,8 @@ Each task may use its own ratio (0.75, 0.8, 0.9 or 0.95) of the same method, wit
 | RDKV | 21.7% | 46.92 | 46.38 (-0.54) | 48.12 (+1.20) | 96% of fixed |
 | SnapKV | 11.4% | 32.64 | 34.74 (+2.10) | 36.47 (+3.83) | 100% of fixed |
 | SnapKV | 21.2% | 38.42 | 37.99 (-0.44) | 39.91 (+1.48) | 98% of fixed |
-| TriAttention | 11.4% | 33.10 | 36.70 (+3.60) | 37.83 (+4.73) | 100% of fixed |
-| TriAttention | 21.2% | 37.79 | 37.28 (-0.52) | 39.34 (+1.55) | 99% of fixed |
+| TriAttention | 11.4% | 29.97 | 31.43 (+1.46) | 32.89 (+2.92) | 100% of fixed |
+| TriAttention | 21.2% | 34.53 | 34.39 (-0.14) | 36.02 (+1.49) | 98% of fixed |
 
 Full cache: 47.72.
 
@@ -78,19 +78,19 @@ Ratio chosen for each task at the budget of fixed ratio 0.9 (upper-bound allocat
 | Task | RestoreKV | KVzip | RDKV | SnapKV | TriAttention |
 |---|---|---|---|---|---|
 | narrativeqa (Single-doc QA) | 0.95 | 0.95 | 0.95 | 0.95 | 0.95 |
-| qasper (Single-doc QA) | 0.9 | 0.9 | 0.75 | 0.8 | 0.75 |
-| multifieldqa_en (Single-doc QA) | 0.9 | 0.9 | 0.75 | 0.95 | 0.75 |
-| hotpotqa (Multi-doc QA) | 0.9 | 0.9 | 0.95 | 0.8 | 0.95 |
+| qasper (Single-doc QA) | 0.9 | 0.9 | 0.75 | 0.8 | 0.8 |
+| multifieldqa_en (Single-doc QA) | 0.9 | 0.9 | 0.75 | 0.95 | 0.8 |
+| hotpotqa (Multi-doc QA) | 0.9 | 0.9 | 0.95 | 0.8 | 0.9 |
 | 2wikimqa (Multi-doc QA) | 0.8 | 0.8 | 0.8 | 0.8 | 0.9 |
 | musique (Multi-doc QA) | 0.95 | 0.9 | 0.9 | 0.95 | 0.95 |
-| gov_report (Summarization) | 0.9 | 0.9 | 0.95 | 0.95 | 0.9 |
+| gov_report (Summarization) | 0.9 | 0.9 | 0.95 | 0.95 | 0.95 |
 | qmsum (Summarization) | 0.95 | 0.95 | 0.95 | 0.95 | 0.95 |
-| multi_news (Summarization) | 0.9 | 0.9 | 0.8 | 0.9 | 0.75 |
-| trec (Few-shot) | 0.8 | 0.8 | 0.9 | 0.8 | 0.8 |
+| multi_news (Summarization) | 0.9 | 0.9 | 0.8 | 0.9 | 0.8 |
+| trec (Few-shot) | 0.8 | 0.8 | 0.9 | 0.8 | 0.75 |
 | triviaqa (Few-shot) | 0.95 | 0.95 | 0.95 | 0.95 | 0.95 |
 | samsum (Few-shot) | 0.9 | 0.95 | 0.95 | 0.95 | 0.9 |
 | passage_count (Synthetic) | 0.9 | 0.95 | 0.95 | 0.9 | 0.95 |
-| passage_retrieval_en (Synthetic) | 0.75 | 0.75 | 0.75 | 0.8 | 0.8 |
+| passage_retrieval_en (Synthetic) | 0.75 | 0.75 | 0.75 | 0.8 | 0.75 |
 | lcc (Code) | 0.8 | 0.75 | 0.9 | 0.75 | 0.75 |
 | repobench-p (Code) | 0.95 | 0.95 | 0.9 | 0.95 | 0.95 |
 
@@ -108,8 +108,8 @@ Prompts are grouped into 24 content types from the prompt text alone (length and
 | RDKV | bit budget | 21.7% | 46.92 | 46.93 (+0.01 ± 0.48) | 46.53 | 48.12 |
 | SnapKV | keep ratio | 11.4% | 32.64 | 34.86 (+2.23 ± 0.45) | 34.90 | 36.47 |
 | SnapKV | keep ratio | 21.2% | 38.42 | 38.22 (-0.21 ± 0.47) | 38.48 | 39.91 |
-| TriAttention | keep ratio | 11.4% | 33.10 | 36.28 (+3.18 ± 0.37) | 36.67 | 37.83 |
-| TriAttention | keep ratio | 21.2% | 37.79 | 37.25 (-0.54 ± 0.43) | 37.71 | 39.34 |
+| TriAttention | keep ratio | 11.4% | 29.97 | 31.06 (+1.09 ± 0.27) | 31.14 | 32.89 |
+| TriAttention | keep ratio | 21.2% | 34.53 | 34.32 (-0.21 ± 0.36) | 34.54 | 36.02 |
 | RestoreKV with quantization | keep ratio and bit-width (16, 4 or 2) | 6.4% | 46.63 | 47.03 (+0.40 ± 0.50) | 46.91 | 48.35 |
 | RestoreKV with quantization | keep ratio and bit-width (16, 4 or 2) | 11.4% | 47.34 | 46.82 (-0.52 ± 0.48) | 46.62 | 49.22 |
 | TurboQuant (MSE) | bit setting (2.5, 3, 3.5 or 4) | 20.8% | 47.90 | 47.06 (-0.84 ± 0.39) | 47.38 | 48.83 |
@@ -120,4 +120,4 @@ Prompts are grouped into 24 content types from the prompt text alone (length and
 - Part 2 uses the task label. Part 3 does not, but its number of content types was chosen on these validation results, where gains level off between 16 and 32 types.
 - Memory is the computed cache size (document plus uncompressed question), not measured GPU memory.
 - ResidualKV and TurboQuant are in Part 3 only: their memory does not line up with the four ratios.
-- TriAttention uses the Nov 10 calibration, which likely understates the method.
+- TriAttention uses the calibration on LongBench train-split text; its first runs (five repeated sentences) are in results/triattention/longbench.

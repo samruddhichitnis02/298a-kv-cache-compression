@@ -81,7 +81,7 @@
   {
    "run": "Llama-3.1-8B-Instruct_triattention_0.95",
    "family": "TriAttention",
-   "setting": "ratio 0.95",
+   "setting": "ratio 0.95, original calibration",
    "score": 31.408122768191532,
    "delta": -16.307525700018225,
    "ci": [
@@ -121,6 +121,28 @@
     "Code": 42.78875855709212
    },
    "source": "results/restorekv/longbench/Llama-3.1-8B-Instruct_kvzip_0.95.jsonl"
+  },
+  {
+   "run": "Llama-3.1-8B-Instruct_triattention_0.95",
+   "family": "TriAttention",
+   "setting": "ratio 0.95",
+   "score": 27.400460150194007,
+   "delta": -20.31518831801575,
+   "ci": [
+    -22.553466149206535,
+    -18.186260316616526
+   ],
+   "memory_pct": 6.438412526051125,
+   "oom": 0,
+   "categories": {
+    "Single-doc QA": 17.10126952394751,
+    "Multi-doc QA": 19.357483349124212,
+    "Summarization": 20.863756212147365,
+    "Few-shot": 54.77592540745712,
+    "Synthetic": 1.2159090909090908,
+    "Code": 49.84012037162866
+   },
+   "source": "results/triattention/longbench_trainsplit_calibration/Llama-3.1-8B-Instruct_triattention_0.95.jsonl"
   },
   {
    "run": "Llama-3.1-8B-Instruct_snapkv_0.95",
@@ -165,6 +187,28 @@
     "Code": 49.63312304906509
    },
    "source": "results/rdkv/longbench/Llama-3.1-8B-Instruct_rdkv_0.95.jsonl"
+  },
+  {
+   "run": "Llama-3.1-8B-Instruct_restorekv_adaptive0.9",
+   "family": "RestoreKV",
+   "setting": "ratio adaptive0.9",
+   "score": 44.92836824449886,
+   "delta": -2.7872802237108942,
+   "ci": [
+    -4.764290706829754,
+    -0.8678555504699639
+   ],
+   "memory_pct": 11.194036585392798,
+   "oom": 0,
+   "categories": {
+    "Single-doc QA": 42.393208256585666,
+    "Multi-doc QA": 34.87236324429306,
+    "Summarization": 27.63664028732171,
+    "Few-shot": 68.3784523533139,
+    "Synthetic": 46.0,
+    "Code": 53.50594974371947
+   },
+   "source": "results/restorekv/adaptive/Llama-3.1-8B-Instruct_restorekv_adaptive0.9.jsonl"
   },
   {
    "run": "Llama-3.1-8B-Instruct_restorekv_4bit_0.9",
@@ -257,7 +301,7 @@
   {
    "run": "Llama-3.1-8B-Instruct_triattention_0.9",
    "family": "TriAttention",
-   "setting": "ratio 0.9",
+   "setting": "ratio 0.9, original calibration",
    "score": 33.100538672666396,
    "delta": -14.615109795543361,
    "ci": [
@@ -297,6 +341,28 @@
     "Code": 49.667136770008
    },
    "source": "results/restorekv/longbench/Llama-3.1-8B-Instruct_snapkv_0.9.jsonl"
+  },
+  {
+   "run": "Llama-3.1-8B-Instruct_triattention_0.9",
+   "family": "TriAttention",
+   "setting": "ratio 0.9",
+   "score": 29.96919463215324,
+   "delta": -17.746453836056517,
+   "ci": [
+    -19.79498781939959,
+    -15.876429151012758
+   ],
+   "memory_pct": 11.362084296245762,
+   "oom": 0,
+   "categories": {
+    "Single-doc QA": 21.562494714810157,
+    "Multi-doc QA": 24.14460730940338,
+    "Summarization": 23.0326454771388,
+    "Few-shot": 58.97024998510102,
+    "Synthetic": 1.4034090909090908,
+    "Code": 46.78515173663678
+   },
+   "source": "results/triattention/longbench_trainsplit_calibration/Llama-3.1-8B-Instruct_triattention_0.9.jsonl"
   },
   {
    "run": "Llama-3.1-8B-Instruct_rdkv_0.9",
@@ -521,7 +587,7 @@
   {
    "run": "Llama-3.1-8B-Instruct_triattention_0.8",
    "family": "TriAttention",
-   "setting": "ratio 0.8",
+   "setting": "ratio 0.8, original calibration",
    "score": 37.79381171063601,
    "delta": -9.92183675757375,
    "ci": [
@@ -539,6 +605,28 @@
     "Code": 49.972008431767904
    },
    "source": "results/triattention/longbench/Llama-3.1-8B-Instruct_triattention_0.8.jsonl"
+  },
+  {
+   "run": "Llama-3.1-8B-Instruct_triattention_0.8",
+   "family": "TriAttention",
+   "setting": "ratio 0.8",
+   "score": 34.52937532539287,
+   "delta": -13.186273142816887,
+   "ci": [
+    -15.331598446141374,
+    -11.18435636993048
+   ],
+   "memory_pct": 21.211002506948812,
+   "oom": 0,
+   "categories": {
+    "Single-doc QA": 28.295826892916637,
+    "Multi-doc QA": 28.84007158418923,
+    "Summarization": 25.22135997970896,
+    "Few-shot": 60.11098832851953,
+    "Synthetic": 13.25,
+    "Code": 49.282632425141415
+   },
+   "source": "results/triattention/longbench_trainsplit_calibration/Llama-3.1-8B-Instruct_triattention_0.8.jsonl"
   },
   {
    "run": "Llama-3.1-8B-Instruct_rdkv_0.8",
@@ -675,7 +763,7 @@
   {
    "run": "Llama-3.1-8B-Instruct_triattention_0.75",
    "family": "TriAttention",
-   "setting": "ratio 0.75",
+   "setting": "ratio 0.75, original calibration",
    "score": 38.74388630632326,
    "delta": -8.971762161886495,
    "ci": [
@@ -693,6 +781,28 @@
     "Code": 51.08905803310492
    },
    "source": "results/triattention/longbench/Llama-3.1-8B-Instruct_triattention_0.75.jsonl"
+  },
+  {
+   "run": "Llama-3.1-8B-Instruct_triattention_0.75",
+   "family": "TriAttention",
+   "setting": "ratio 0.75",
+   "score": 35.68665861710791,
+   "delta": -12.028989851101848,
+   "ci": [
+    -14.120416668020143,
+    -9.991267124837966
+   ],
+   "memory_pct": 26.13545700800117,
+   "oom": 0,
+   "categories": {
+    "Single-doc QA": 28.674537844606917,
+    "Multi-doc QA": 29.79831834831835,
+    "Summarization": 25.583925627073683,
+    "Few-shot": 60.687582566564835,
+    "Synthetic": 17.1875,
+    "Code": 51.189222357017634
+   },
+   "source": "results/triattention/longbench_trainsplit_calibration/Llama-3.1-8B-Instruct_triattention_0.75.jsonl"
   },
   {
    "run": "Llama-3.1-8B-Instruct_rdkv_0.75",
@@ -849,5 +959,150 @@
    "source": "results/residualkv/longbench/Llama-3.1-8B-Instruct_residualkv_0.75.jsonl"
   }
  ],
- "skipped": []
+ "skipped": [
+  [
+   "Llama-3.1-8B-Instruct_kvzip_budget0.1_pack16",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_kvzip_budget0.1_pack2",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_kvzip_budget0.1_pack4",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_none_0.0_pack2",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_none_0.0_pack4",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_rdkv_0.9_bits0-16_packed",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_rdkv_0.9_packed",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_restorekv_budget0.1_pack16",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_restorekv_budget0.1_pack2",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_restorekv_budget0.1_pack4",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_snapkv_budget0.1_pack16",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_snapkv_budget0.1_pack2",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_snapkv_budget0.1_pack4",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_triattention_budget0.1_pack16",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_triattention_budget0.1_pack2",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_triattention_budget0.1_pack4",
+   400
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_kvzip_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_none_0.0",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_rdkv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_residualkv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_restorekv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_snapkv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_snapkv_0.9_firstq",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_16384_triattention_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_kvzip_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_none_0.0",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_rdkv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_residualkv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_restorekv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_snapkv_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_snapkv_0.9_firstq",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_32768_triattention_0.9",
+   0
+  ],
+  [
+   "Llama-3.1-8B-Instruct_restorekv_0.75",
+   300
+  ],
+  [
+   "Llama-3.1-8B-Instruct_restorekv_0.8",
+   300
+  ],
+  [
+   "Llama-3.1-8B-Instruct_restorekv_0.9",
+   300
+  ],
+  [
+   "Llama-3.1-8B-Instruct_restorekv_0.95",
+   300
+  ]
+ ]
 }
