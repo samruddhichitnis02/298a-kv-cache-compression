@@ -2,7 +2,7 @@
 
 From the result files in `results/many_full`.
 
-| Length | Method | Documents | Score over the first 1 / 2 / 4 / 8 / 16 questions | Worst question (16) | Seconds per question at 1 / 16 |
+| Length | Method | Documents | Score over the first 1 / 2 / 4 / 8 / 16 questions | Documents with every question right (%) | Seconds per question at 1 / 16 |
 |---|---|---|---|---|---|
 | 16384 | KVzip | 50 | 92.0 / 91.0 / 93.5 / 91.8 / 93.0 | 28.0 | 8.42 / 0.94 |
 | 16384 | KVzip, packed 4-bit | 50 | 100.0 / 100.0 / 99.0 / 98.5 / 98.1 | 74.0 | 8.54 / 0.99 |

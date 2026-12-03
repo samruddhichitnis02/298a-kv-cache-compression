@@ -121,7 +121,7 @@ def needle_runs(folder):
 
 
 def many(folder):
-    lines = ["| Length | Method | Documents | Score over the first 1 / 2 / 4 / 8 / 16 questions | Worst question (16) | "
+    lines = ["| Length | Method | Documents | Score over the first 1 / 2 / 4 / 8 / 16 questions | Documents with every question right (%) | "
              "Seconds per question at 1 / 16 |", "|---|---|---|---|---|---|"]
     for label, length, rows in needle_runs(folder):
         rows = [r for r in rows if not r["oom"] and len(r["scores"]) > 1]
