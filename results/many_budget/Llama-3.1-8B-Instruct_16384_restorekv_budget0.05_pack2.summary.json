@@ -1,0 +1,56 @@
+{
+  "args": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "length": 16384,
+    "data_dir": "data/needles_many",
+    "press": "restorekv",
+    "compression_ratio": 0.0,
+    "tasks": "many",
+    "per_task": null,
+    "pack_bits": 2,
+    "memory_budget": 0.05,
+    "chunk_prefill": null,
+    "compress_with_first_question": false,
+    "triattention_stats": null,
+    "output_dir": "results/many_budget",
+    "out_tag": ""
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "code_commit": "405b3aa",
+  "n_documents": 50,
+  "oom": 0,
+  "scores": {
+    "many": 92.38,
+    "average": 92.38,
+    "by_question_count": {
+      "1": {
+        "score": 94.0,
+        "worst_question": 94.0,
+        "seconds_per_question": 8.485
+      },
+      "2": {
+        "score": 96.0,
+        "worst_question": 92.0,
+        "seconds_per_question": 4.478
+      },
+      "4": {
+        "score": 92.0,
+        "worst_question": 70.0,
+        "seconds_per_question": 2.475
+      },
+      "8": {
+        "score": 90.75,
+        "worst_question": 42.0,
+        "seconds_per_question": 1.473
+      },
+      "16": {
+        "score": 92.38,
+        "worst_question": 26.0,
+        "seconds_per_question": 0.972
+      }
+    },
+    "first_question": 94.0,
+    "last_question": 88.0
+  }
+}

@@ -3,7 +3,7 @@
     python harness/sprint/make_tables.py            # every point that has results
     python harness/sprint/make_tables.py timing     # one point
 
-Reads results/hybrid, results/timing, results/many and results/long, and writes one Markdown table per
+Reads results/hybrid, results/timing, results/many, results/many_full and results/long, and writes one Markdown table per
 point to results/sprint/<point>.md. Every number comes from the result files; nothing is estimated.
 """
 
@@ -112,6 +112,8 @@ def needle_runs(folder):
             label = method(first["press"])
             if "_firstq" in path.stem:
                 label += ", compressed with the first question"
+            if "_oldcal" in path.stem:
+                label += ", old calibration"
             packed = re.search(r"_pack(\d+)", path.stem)
             if packed:
                 label += f", packed {packed.group(1)}-bit"
@@ -119,7 +121,7 @@ def needle_runs(folder):
 
 
 def many(folder):
-    lines = ["| Length | Method | Documents | Score over the first 1 / 2 / 4 / 8 / 16 questions | Worst question (16) | "
+    lines = ["| Length | Method | Documents | Score over the first 1 / 2 / 4 / 8 / 16 questions | Documents with every question right (%) | "
              "Seconds per question at 1 / 16 |", "|---|---|---|---|---|---|"]
     for label, length, rows in needle_runs(folder):
         rows = [r for r in rows if not r["oom"] and len(r["scores"]) > 1]
@@ -156,6 +158,7 @@ def long_documents(folder):
 POINTS = {"hybrid": ("hybrid/longbench", hybrid, "Point 1: hybrid eviction + quantization at measured bytes"),
           "timing": ("timing/longbench", timing, "Point 3: serving measurements"),
           "many": ("many", many, "Point 4: many questions from one compressed cache"),
+          "many_full": ("many_full", many, "Point 4: many questions from one compressed cache, 50-document run"),
           "long": ("long", long_documents, "Point 4: long documents")}
 
 

@@ -161,12 +161,14 @@ def main():
                 torch.cuda.empty_cache()
                 oom, answers = True, [""] * len(example["questions"])
                 print(f"[{i}/{len(todo)}] {example['task']:11s} OOM", flush=True)
-            scores = [needles.ruler_score(a, q["answers"]) for a, q in zip(answers, example["questions"])]
+            scores = [needles.score(example, q, a) for a, q in zip(answers, example["questions"])]
             tokens = len(tokenizer(document, add_special_tokens=False).input_ids)
             row = {"id": example["id"], "task": example["task"], "length": args.length, "press": "residualkv",
                    "compression_ratio": ratio, "answers": answers, "scores": scores, "oom": oom,
                    "seconds": round(time.perf_counter() - start, 2),
                    "peak_gpu_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2)}
+            if example.get("longbench_task"):
+                row["record_ids"] = [q["record_id"] for q in example["questions"]]
             if not oom:
                 measured = tensor_bytes(cache)
                 row.update({"context_tokens": tokens, "prefill_s": round(prefill_s, 4), "pack_s": 0.0,
