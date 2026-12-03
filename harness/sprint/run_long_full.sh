@@ -3,6 +3,8 @@
 #
 #   bash harness/sprint/run_long_full.sh smoke     # 4K documents, 1 per task, about 15 minutes
 #   nohup bash harness/sprint/run_long_full.sh > long_full.log 2>&1 &      # about 11 hours
+#   nohup bash harness/sprint/run_long_full.sh core > long_core.log 2>&1 & # about 4 hours: only the two
+#                                                                          # 4-bit hybrids, 64K first
 #
 # Same documents as the first long-document run (32K and 64K, 20 per task, four tasks). Adds:
 #   - RestoreKV and KVzip packed to 4 bits at a 10% byte budget (the best configurations of point 1)
@@ -28,6 +30,9 @@ OUT=results/long_full
 LENGTHS="32768 65536"
 LIMIT=""
 if [ "$SMOKE" = "smoke" ]; then LENGTHS="4096"; OUT=results/smoke/long_full; LIMIT="--per-task 1"; fi
+# core: the rows the long-document table cannot do without, a method that keeps its score and really
+# frees memory at 64K. The longer length runs first, so a stop still leaves the 64K rows.
+if [ "$SMOKE" = "core" ]; then LENGTHS="65536 32768"; fi
 FAILED=0
 
 run() {
@@ -52,13 +57,14 @@ for length in $LENGTHS; do
     [ -f "data/needles/needles_${length}.jsonl" ] || run harness/needles.py --length "$length" --tokenizer "$MODEL"
     long "$length" --press restorekv --pack-bits 4 --memory-budget 0.1 --chunk-prefill 8192
     long "$length" --press kvzip --pack-bits 4 --memory-budget 0.1 --chunk-prefill 8192
+    [ "$SMOKE" = "core" ] && continue
     long "$length" --press turboquant_mse_3bit
     long "$length" --press triattention --compression-ratio 0.9 --out-tag _oldcal
     run members/charvee/run_residualkv_needles.py --model "$MODEL" --length "$length" --tasks "$TASKS" $LIMIT \
         --output-dir "$OUT"
 done
 
-if [ "$SMOKE" != "smoke" ]; then
+if [ "$SMOKE" != "smoke" ] && [ "$SMOKE" != "core" ]; then
     # RDKV at 48K
     [ -f data/needles/needles_49152.jsonl ] || run harness/needles.py --length 49152 --tokenizer "$MODEL"
     long 49152 --press rdkv --compression-ratio 0.9
