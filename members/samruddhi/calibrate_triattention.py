@@ -64,12 +64,13 @@ DEFAULT_TEXT = (
 )
 
 
-def train_split_text(data_path, tok, max_length):
+def train_split_text(data_path, tok, max_length, skip_documents=0):
     """Natural calibration text, as the authors ask: whole LongBench documents from the train split.
 
     Train = every processed record that is in neither the validation (dev_ids.json) nor the test
     split (test_ids.json), and whose document does not appear in either of them. Documents come
     from the prose tasks, in record_id order, each used once, until max_length tokens are reached.
+    `skip_documents` passes over that many documents first, to calibrate on a different sample.
     """
     splits = REPO / "Data_pipeline" / "processed_longbench"
     dev = json.load(open(splits / "dev_ids.json"))
@@ -83,6 +84,8 @@ def train_split_text(data_path, tok, max_length):
                 or r["context"] in held_docs or r["context"] in seen):
             continue
         seen.add(r["context"])
+        if len(seen) <= skip_documents:
+            continue
         parts.append(r["context"])
         n_tokens += len(tok(r["context"], add_special_tokens=False).input_ids)
         if n_tokens >= max_length:
@@ -101,6 +104,8 @@ def main():
     p.add_argument("--repeated-sample", action="store_true",
                    help="old behaviour: repeat the built-in DEFAULT_TEXT. The authors advise against repetitive "
                         "calibration text; kept only to reproduce the Nov 10 stats file.")
+    p.add_argument("--skip-documents", type=int, default=0,
+                   help="train-split calibration: pass over this many documents first (a different sample)")
     p.add_argument("--output", default=str(HERE / "calibration" / "llama31_8b_stats.pt"))
     p.add_argument("--max-length", type=int, default=32768,
                    help="calibration token length (authors' default 32768)")
@@ -133,7 +138,7 @@ def main():
         while len(tok(text, add_special_tokens=False).input_ids) < args.max_length:
             text += DEFAULT_TEXT
     else:
-        text = train_split_text(args.data, tok, args.max_length)
+        text = train_split_text(args.data, tok, args.max_length, args.skip_documents)
     input_ids = tok.encode(text, return_tensors="pt", truncation=True, max_length=args.max_length).to(device)
     seq_len = input_ids.shape[1]
     print(f"calibration tokens: {seq_len}", file=sys.stderr)
