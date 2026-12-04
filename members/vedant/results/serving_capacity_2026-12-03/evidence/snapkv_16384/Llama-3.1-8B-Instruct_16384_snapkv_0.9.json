@@ -1,0 +1,298 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "press": "snapkv",
+ "compression_ratio": 0.9,
+ "pack_bits": null,
+ "memory_budget": null,
+ "document_tokens": 16414,
+ "sessions_that_fit": 55,
+ "stopped_by": "out of memory while building the next session",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "gpu_total_gb": 34.1905,
+ "model_gb": 16.0605,
+ "gb_per_session": 0.2166,
+ "answer_at_full_occupancy": {
+  "ok": true,
+  "seconds": 0.839,
+  "tokens_per_s": 41.88621268469674,
+  "answer": "This document is a narrative about the mysterious and tragic events surrounding the life of Madame de Merret, a wealthy "
+ },
+ "code_commit": null,
+ "steps": [
+  {
+   "sessions": 1,
+   "allocated_gb": 16.3131,
+   "peak_while_building_gb": 18.2715
+  },
+  {
+   "sessions": 2,
+   "allocated_gb": 16.5299,
+   "peak_while_building_gb": 18.4883
+  },
+  {
+   "sessions": 3,
+   "allocated_gb": 16.745,
+   "peak_while_building_gb": 18.7034
+  },
+  {
+   "sessions": 4,
+   "allocated_gb": 16.961,
+   "peak_while_building_gb": 18.9194
+  },
+  {
+   "sessions": 5,
+   "allocated_gb": 17.177,
+   "peak_while_building_gb": 19.1354
+  },
+  {
+   "sessions": 6,
+   "allocated_gb": 17.3929,
+   "peak_while_building_gb": 19.3513
+  },
+  {
+   "sessions": 7,
+   "allocated_gb": 17.6089,
+   "peak_while_building_gb": 19.5673
+  },
+  {
+   "sessions": 8,
+   "allocated_gb": 17.8249,
+   "peak_while_building_gb": 19.7833
+  },
+  {
+   "sessions": 9,
+   "allocated_gb": 18.0409,
+   "peak_while_building_gb": 19.9992
+  },
+  {
+   "sessions": 10,
+   "allocated_gb": 18.2568,
+   "peak_while_building_gb": 20.2152
+  },
+  {
+   "sessions": 11,
+   "allocated_gb": 18.4728,
+   "peak_while_building_gb": 20.4312
+  },
+  {
+   "sessions": 12,
+   "allocated_gb": 18.6888,
+   "peak_while_building_gb": 20.6472
+  },
+  {
+   "sessions": 13,
+   "allocated_gb": 18.9048,
+   "peak_while_building_gb": 20.8631
+  },
+  {
+   "sessions": 14,
+   "allocated_gb": 19.1207,
+   "peak_while_building_gb": 21.0791
+  },
+  {
+   "sessions": 15,
+   "allocated_gb": 19.3367,
+   "peak_while_building_gb": 21.2951
+  },
+  {
+   "sessions": 16,
+   "allocated_gb": 19.5518,
+   "peak_while_building_gb": 21.5111
+  },
+  {
+   "sessions": 17,
+   "allocated_gb": 19.7678,
+   "peak_while_building_gb": 21.7262
+  },
+  {
+   "sessions": 18,
+   "allocated_gb": 19.9838,
+   "peak_while_building_gb": 21.9422
+  },
+  {
+   "sessions": 19,
+   "allocated_gb": 20.1998,
+   "peak_while_building_gb": 22.1582
+  },
+  {
+   "sessions": 20,
+   "allocated_gb": 20.4158,
+   "peak_while_building_gb": 22.3741
+  },
+  {
+   "sessions": 21,
+   "allocated_gb": 20.6317,
+   "peak_while_building_gb": 22.5901
+  },
+  {
+   "sessions": 22,
+   "allocated_gb": 20.8477,
+   "peak_while_building_gb": 22.8061
+  },
+  {
+   "sessions": 23,
+   "allocated_gb": 21.0637,
+   "peak_while_building_gb": 23.0221
+  },
+  {
+   "sessions": 24,
+   "allocated_gb": 21.2797,
+   "peak_while_building_gb": 23.238
+  },
+  {
+   "sessions": 25,
+   "allocated_gb": 21.4956,
+   "peak_while_building_gb": 23.454
+  },
+  {
+   "sessions": 26,
+   "allocated_gb": 21.7116,
+   "peak_while_building_gb": 23.67
+  },
+  {
+   "sessions": 27,
+   "allocated_gb": 21.9276,
+   "peak_while_building_gb": 23.886
+  },
+  {
+   "sessions": 28,
+   "allocated_gb": 22.1436,
+   "peak_while_building_gb": 24.1019
+  },
+  {
+   "sessions": 29,
+   "allocated_gb": 22.3595,
+   "peak_while_building_gb": 24.3179
+  },
+  {
+   "sessions": 30,
+   "allocated_gb": 22.5755,
+   "peak_while_building_gb": 24.5339
+  },
+  {
+   "sessions": 31,
+   "allocated_gb": 22.7915,
+   "peak_while_building_gb": 24.7499
+  },
+  {
+   "sessions": 32,
+   "allocated_gb": 23.0075,
+   "peak_while_building_gb": 24.9658
+  },
+  {
+   "sessions": 33,
+   "allocated_gb": 23.2226,
+   "peak_while_building_gb": 25.181
+  },
+  {
+   "sessions": 34,
+   "allocated_gb": 23.4386,
+   "peak_while_building_gb": 25.3969
+  },
+  {
+   "sessions": 35,
+   "allocated_gb": 23.6546,
+   "peak_while_building_gb": 25.6129
+  },
+  {
+   "sessions": 36,
+   "allocated_gb": 23.8705,
+   "peak_while_building_gb": 25.8289
+  },
+  {
+   "sessions": 37,
+   "allocated_gb": 24.0857,
+   "peak_while_building_gb": 26.044
+  },
+  {
+   "sessions": 38,
+   "allocated_gb": 24.3016,
+   "peak_while_building_gb": 26.26
+  },
+  {
+   "sessions": 39,
+   "allocated_gb": 24.5176,
+   "peak_while_building_gb": 26.476
+  },
+  {
+   "sessions": 40,
+   "allocated_gb": 24.7336,
+   "peak_while_building_gb": 26.692
+  },
+  {
+   "sessions": 41,
+   "allocated_gb": 24.9496,
+   "peak_while_building_gb": 26.9079
+  },
+  {
+   "sessions": 42,
+   "allocated_gb": 25.1655,
+   "peak_while_building_gb": 27.1239
+  },
+  {
+   "sessions": 43,
+   "allocated_gb": 25.3815,
+   "peak_while_building_gb": 27.3399
+  },
+  {
+   "sessions": 44,
+   "allocated_gb": 25.5966,
+   "peak_while_building_gb": 27.5559
+  },
+  {
+   "sessions": 45,
+   "allocated_gb": 25.8126,
+   "peak_while_building_gb": 27.771
+  },
+  {
+   "sessions": 46,
+   "allocated_gb": 26.0286,
+   "peak_while_building_gb": 27.987
+  },
+  {
+   "sessions": 47,
+   "allocated_gb": 26.2446,
+   "peak_while_building_gb": 28.203
+  },
+  {
+   "sessions": 48,
+   "allocated_gb": 26.4606,
+   "peak_while_building_gb": 28.4189
+  },
+  {
+   "sessions": 49,
+   "allocated_gb": 26.6765,
+   "peak_while_building_gb": 28.6349
+  },
+  {
+   "sessions": 50,
+   "allocated_gb": 26.8925,
+   "peak_while_building_gb": 28.8509
+  },
+  {
+   "sessions": 51,
+   "allocated_gb": 27.1085,
+   "peak_while_building_gb": 29.0669
+  },
+  {
+   "sessions": 52,
+   "allocated_gb": 27.3245,
+   "peak_while_building_gb": 29.2828
+  },
+  {
+   "sessions": 53,
+   "allocated_gb": 27.5404,
+   "peak_while_building_gb": 29.4988
+  },
+  {
+   "sessions": 54,
+   "allocated_gb": 27.7564,
+   "peak_while_building_gb": 29.7148
+  },
+  {
+   "sessions": 55,
+   "allocated_gb": 27.9724,
+   "peak_while_building_gb": 29.9308
+  }
+ ]
+}

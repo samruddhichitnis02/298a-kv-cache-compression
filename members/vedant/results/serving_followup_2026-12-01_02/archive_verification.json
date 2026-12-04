@@ -1,0 +1,45 @@
+{
+  "A": {
+    "status": "verified",
+    "jobs": 15,
+    "timing_records": 500,
+    "measured_repeats": 1500,
+    "smoke_records": 10,
+    "profile_records": 10,
+    "oom": 0,
+    "all_predictions_identical_to_prior_packed_runs": {
+      "full": 100,
+      "kvzip_pack4_hold": 100,
+      "none_pack4_hold": 100,
+      "snapkv_pack2_hold": 100,
+      "restorekv_pack4_hold": 100
+    },
+    "raw_repeat_medians_and_memory_maxima_verified": true,
+    "held_unpacked_bytes_equal_observed_storage": true,
+    "recomputed_analysis_and_profiles_match": true
+  },
+  "C": {
+    "status": "verified",
+    "records": 100,
+    "repeats_reported_per_record": 3,
+    "oom": 0,
+    "summary_recomputed_from_rows": true,
+    "same_physical_gpu_as_A": true,
+    "same_session_as_A": false,
+    "raw_individual_repeat_timings_retained": false,
+    "identical_to_earlier_one_pass_predictions": 35,
+    "cache_share_over_100_percent_records": [
+      "0c21154627a66c4d1637d693dd17d1faabac04bc69badcd0"
+    ]
+  },
+  "B": {
+    "status": "blocked",
+    "measured_capacity_results": 0,
+    "reason": "Repeated CUDA driver error: device not ready; earlier import/cache errors were fixed. No session capacity is claimed."
+  },
+  "independently_rescored_predictions": 620,
+  "protected_source_files_verified": 214,
+  "source_commit": "9b6651e4fd43ada27002cd20c89bf11eb02ffaab",
+  "credential_literal_scan_passed": true,
+  "scope": "Timing subset only. No pooled-session speedups, new 800-record quality result, or measured user capacity."
+}

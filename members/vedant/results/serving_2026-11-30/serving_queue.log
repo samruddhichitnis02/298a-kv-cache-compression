@@ -1,0 +1,49 @@
+2026-11-30T18:25:31.992113+00:00 START smoke/full
+2026-11-30T18:25:48.827872+00:00 END smoke/full: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:25:48.819476+00:00'}
+2026-11-30T18:25:48.953567+00:00 START smoke/snapkv
+2026-11-30T18:26:03.759095+00:00 END smoke/snapkv: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:26:03.747450+00:00'}
+2026-11-30T18:26:03.876078+00:00 START smoke/kvzip
+2026-11-30T18:26:24.006220+00:00 END smoke/kvzip: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:26:23.998321+00:00'}
+2026-11-30T18:26:24.153575+00:00 START smoke/restorekv
+2026-11-30T18:26:45.834635+00:00 END smoke/restorekv: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:26:45.829029+00:00'}
+2026-11-30T18:26:45.954739+00:00 START smoke/rdkv
+2026-11-30T18:27:03.580122+00:00 END smoke/rdkv: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:27:03.571553+00:00'}
+2026-11-30T18:27:03.717592+00:00 START smoke/triattention
+2026-11-30T18:27:23.673044+00:00 END smoke/triattention: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:27:23.667438+00:00'}
+2026-11-30T18:27:23.812125+00:00 START smoke/restorekv_pack4
+2026-11-30T18:27:47.519944+00:00 END smoke/restorekv_pack4: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:27:47.510428+00:00'}
+2026-11-30T18:27:47.662843+00:00 START smoke/turboquant_mse_3bit
+2026-11-30T18:28:02.936603+00:00 END smoke/turboquant_mse_3bit: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T18:28:02.926770+00:00'}
+2026-11-30T18:28:03.059157+00:00 START timing/full
+2026-11-30T18:44:48.949900+00:00 END timing/full: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T18:44:48.941009+00:00'}
+2026-11-30T18:44:49.086693+00:00 START timing/snapkv
+2026-11-30T19:01:04.987047+00:00 END timing/snapkv: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T19:01:04.977255+00:00'}
+2026-11-30T19:01:05.118817+00:00 START timing/kvzip
+2026-11-30T19:46:10.679743+00:00 END timing/kvzip: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T19:46:10.673548+00:00'}
+2026-11-30T19:46:10.796125+00:00 START timing/restorekv
+2026-11-30T20:33:17.863478+00:00 END timing/restorekv: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T20:33:17.858464+00:00'}
+2026-11-30T20:33:18.005547+00:00 START timing/rdkv
+2026-11-30T21:01:29.270558+00:00 END timing/rdkv: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T21:01:29.265121+00:00'}
+2026-11-30T21:01:29.406353+00:00 START timing/triattention
+2026-11-30T21:35:02.517915+00:00 END timing/triattention: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T21:35:02.513733+00:00'}
+2026-11-30T21:35:02.639932+00:00 START timing/restorekv_pack4
+2026-11-30T22:31:03.320436+00:00 END timing/restorekv_pack4: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T22:31:03.310385+00:00'}
+2026-11-30T22:31:03.452304+00:00 START timing/turboquant_mse_3bit
+2026-11-30T22:50:34.494777+00:00 END timing/turboquant_mse_3bit: {'exit_code': 0, 'records': 100, 'all_successful': True, 'updated_utc': '2026-11-30T22:50:34.484785+00:00'}
+2026-11-30T22:50:34.636961+00:00 START profiles/full
+2026-11-30T22:50:53.163006+00:00 END profiles/full: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:50:53.153710+00:00'}
+2026-11-30T22:50:53.304537+00:00 START profiles/snapkv
+2026-11-30T22:51:11.583772+00:00 END profiles/snapkv: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:51:11.574768+00:00'}
+2026-11-30T22:51:11.729123+00:00 START profiles/kvzip
+2026-11-30T22:51:44.718961+00:00 END profiles/kvzip: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:51:44.710835+00:00'}
+2026-11-30T22:51:44.856280+00:00 START profiles/restorekv
+2026-11-30T22:52:23.562621+00:00 END profiles/restorekv: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:52:23.554491+00:00'}
+2026-11-30T22:52:23.709833+00:00 START profiles/rdkv
+2026-11-30T22:52:50.940096+00:00 END profiles/rdkv: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:52:50.934231+00:00'}
+2026-11-30T22:52:51.060771+00:00 START profiles/triattention
+2026-11-30T22:53:23.031428+00:00 END profiles/triattention: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:53:23.024140+00:00'}
+2026-11-30T22:53:23.176499+00:00 START profiles/restorekv_pack4
+2026-11-30T22:54:08.979149+00:00 END profiles/restorekv_pack4: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:54:08.972489+00:00'}
+2026-11-30T22:54:09.124828+00:00 START profiles/turboquant_mse_3bit
+2026-11-30T22:54:30.545377+00:00 END profiles/turboquant_mse_3bit: {'exit_code': 0, 'records': 2, 'all_successful': True, 'updated_utc': '2026-11-30T22:54:30.533365+00:00'}
+RETURN ARCHIVE: /app/298a-kv-cache-compression/results/vedant_serving_lab_RETURN.tgz

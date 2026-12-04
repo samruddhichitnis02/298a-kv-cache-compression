@@ -1,0 +1,233 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "press": "restorekv",
+ "compression_ratio": 0.6801949555257707,
+ "pack_bits": 4,
+ "memory_budget": 0.1,
+ "document_tokens": 16414,
+ "sessions_that_fit": 42,
+ "stopped_by": "out of memory while building the next session",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "gpu_total_gb": 34.1905,
+ "model_gb": 16.1025,
+ "gb_per_session": 0.2286,
+ "answer_at_full_occupancy": {
+  "ok": true,
+  "seconds": 2.543,
+  "tokens_per_s": 13.090216733148182,
+  "answer": "This document is about the story of La Grande Breteche, a mysterious and abandoned house in Vendome, France, and the eve"
+ },
+ "code_commit": null,
+ "steps": [
+  {
+   "sessions": 1,
+   "allocated_gb": 16.4158,
+   "peak_while_building_gb": 20.2209
+  },
+  {
+   "sessions": 2,
+   "allocated_gb": 16.7133,
+   "peak_while_building_gb": 20.5261
+  },
+  {
+   "sessions": 3,
+   "allocated_gb": 16.9376,
+   "peak_while_building_gb": 20.7537
+  },
+  {
+   "sessions": 4,
+   "allocated_gb": 17.1646,
+   "peak_while_building_gb": 20.9792
+  },
+  {
+   "sessions": 5,
+   "allocated_gb": 17.39,
+   "peak_while_building_gb": 21.2031
+  },
+  {
+   "sessions": 6,
+   "allocated_gb": 17.6159,
+   "peak_while_building_gb": 21.4308
+  },
+  {
+   "sessions": 7,
+   "allocated_gb": 17.8396,
+   "peak_while_building_gb": 21.657
+  },
+  {
+   "sessions": 8,
+   "allocated_gb": 18.0656,
+   "peak_while_building_gb": 21.8814
+  },
+  {
+   "sessions": 9,
+   "allocated_gb": 18.2906,
+   "peak_while_building_gb": 22.1067
+  },
+  {
+   "sessions": 10,
+   "allocated_gb": 18.5142,
+   "peak_while_building_gb": 22.3306
+  },
+  {
+   "sessions": 11,
+   "allocated_gb": 18.7399,
+   "peak_while_building_gb": 22.554
+  },
+  {
+   "sessions": 12,
+   "allocated_gb": 18.966,
+   "peak_while_building_gb": 22.7813
+  },
+  {
+   "sessions": 13,
+   "allocated_gb": 19.1908,
+   "peak_while_building_gb": 23.0062
+  },
+  {
+   "sessions": 14,
+   "allocated_gb": 19.4183,
+   "peak_while_building_gb": 23.2318
+  },
+  {
+   "sessions": 15,
+   "allocated_gb": 19.6439,
+   "peak_while_building_gb": 23.4602
+  },
+  {
+   "sessions": 16,
+   "allocated_gb": 19.868,
+   "peak_while_building_gb": 23.6847
+  },
+  {
+   "sessions": 17,
+   "allocated_gb": 20.0935,
+   "peak_while_building_gb": 23.9107
+  },
+  {
+   "sessions": 18,
+   "allocated_gb": 20.317,
+   "peak_while_building_gb": 24.1352
+  },
+  {
+   "sessions": 19,
+   "allocated_gb": 20.5409,
+   "peak_while_building_gb": 24.3599
+  },
+  {
+   "sessions": 20,
+   "allocated_gb": 20.764,
+   "peak_while_building_gb": 24.5818
+  },
+  {
+   "sessions": 21,
+   "allocated_gb": 20.9857,
+   "peak_while_building_gb": 24.8068
+  },
+  {
+   "sessions": 22,
+   "allocated_gb": 21.2128,
+   "peak_while_building_gb": 25.0272
+  },
+  {
+   "sessions": 23,
+   "allocated_gb": 21.4353,
+   "peak_while_building_gb": 25.255
+  },
+  {
+   "sessions": 24,
+   "allocated_gb": 21.6629,
+   "peak_while_building_gb": 25.4778
+  },
+  {
+   "sessions": 25,
+   "allocated_gb": 21.8847,
+   "peak_while_building_gb": 25.7035
+  },
+  {
+   "sessions": 26,
+   "allocated_gb": 22.1115,
+   "peak_while_building_gb": 25.9265
+  },
+  {
+   "sessions": 27,
+   "allocated_gb": 22.3362,
+   "peak_while_building_gb": 26.1529
+  },
+  {
+   "sessions": 28,
+   "allocated_gb": 22.562,
+   "peak_while_building_gb": 26.3777
+  },
+  {
+   "sessions": 29,
+   "allocated_gb": 22.7865,
+   "peak_while_building_gb": 26.603
+  },
+  {
+   "sessions": 30,
+   "allocated_gb": 23.01,
+   "peak_while_building_gb": 26.8276
+  },
+  {
+   "sessions": 31,
+   "allocated_gb": 23.2398,
+   "peak_while_building_gb": 27.0518
+  },
+  {
+   "sessions": 32,
+   "allocated_gb": 23.4642,
+   "peak_while_building_gb": 27.28
+  },
+  {
+   "sessions": 33,
+   "allocated_gb": 23.6893,
+   "peak_while_building_gb": 27.5047
+  },
+  {
+   "sessions": 34,
+   "allocated_gb": 23.9136,
+   "peak_while_building_gb": 27.7297
+  },
+  {
+   "sessions": 35,
+   "allocated_gb": 24.1329,
+   "peak_while_building_gb": 27.9544
+  },
+  {
+   "sessions": 36,
+   "allocated_gb": 24.3532,
+   "peak_while_building_gb": 28.1735
+  },
+  {
+   "sessions": 37,
+   "allocated_gb": 24.5773,
+   "peak_while_building_gb": 28.3941
+  },
+  {
+   "sessions": 38,
+   "allocated_gb": 24.8001,
+   "peak_while_building_gb": 28.6178
+  },
+  {
+   "sessions": 39,
+   "allocated_gb": 25.0266,
+   "peak_while_building_gb": 28.8403
+  },
+  {
+   "sessions": 40,
+   "allocated_gb": 25.2525,
+   "peak_while_building_gb": 29.0676
+  },
+  {
+   "sessions": 41,
+   "allocated_gb": 25.4768,
+   "peak_while_building_gb": 29.2929
+  },
+  {
+   "sessions": 42,
+   "allocated_gb": 25.702,
+   "peak_while_building_gb": 29.5169
+  }
+ ]
+}

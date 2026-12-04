@@ -1,0 +1,5 @@
+evidence/** -text -diff -whitespace
+acquisition_source/** -text -diff -whitespace
+approved_pr132_source/** -text -diff -whitespace
+residualkv/** -text -diff -whitespace
+*.log -text -diff -whitespace

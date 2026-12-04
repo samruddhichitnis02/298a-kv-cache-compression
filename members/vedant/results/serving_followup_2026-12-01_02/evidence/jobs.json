@@ -1,0 +1,15 @@
+{
+  "A_acquisition": {
+    "exit_code": 0,
+    "passed": true,
+    "updated_utc": "2026-12-02T06:35:07.270319+00:00"
+  },
+  "B_remaining": {
+    "passed": false,
+    "skipped_by_policy": "first OOM/recovery gate failed"
+  },
+  "C_acquisition": {
+    "passed": false,
+    "skipped_by_policy": "ResidualKV setup/smoke failed; see C logs"
+  }
+}

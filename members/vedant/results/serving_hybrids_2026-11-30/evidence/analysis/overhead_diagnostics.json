@@ -1,0 +1,90 @@
+{
+  "diagnostic_only": true,
+  "rows": [
+    {
+      "method": "kvzip_pack4",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "prefill.compression",
+      "median_s": 1.0883544979951694,
+      "repeats": 3
+    },
+    {
+      "method": "kvzip_pack4",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "decode.packed_unpack",
+      "median_s": 1.4454847950983094,
+      "repeats": 3
+    },
+    {
+      "method": "kvzip_pack4",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "prefill.compression",
+      "median_s": 0.43659103200479876,
+      "repeats": 3
+    },
+    {
+      "method": "kvzip_pack4",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "decode.packed_unpack",
+      "median_s": 1.953239997055789,
+      "repeats": 3
+    },
+    {
+      "method": "none_pack4",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "decode.packed_unpack",
+      "median_s": 1.0715722750828718,
+      "repeats": 3
+    },
+    {
+      "method": "none_pack4",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "decode.packed_unpack",
+      "median_s": 2.125988740917819,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "prefill.compression",
+      "median_s": 0.02246475099673262,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "decode.packed_unpack",
+      "median_s": 0.4527754019582062,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "prefill.compression",
+      "median_s": 0.019696306975674815,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "decode.packed_unpack",
+      "median_s": 1.874386582072475,
+      "repeats": 3
+    },
+    {
+      "method": "rdkv_packed",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "prefill.compression",
+      "median_s": 2.33308888997999,
+      "repeats": 3
+    },
+    {
+      "method": "rdkv_packed",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "prefill.compression",
+      "median_s": 2.101254175999202,
+      "repeats": 3
+    }
+  ],
+  "warning": "Synchronized hooks perturb timing. Compression may include reconstruction: nested totals must not be summed. Empty component list means not instrumented, not zero overhead."
+}

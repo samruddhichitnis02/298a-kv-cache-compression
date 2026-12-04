@@ -1,0 +1,3 @@
+2026-12-02T04:14:16.340808+00:00 START A_acquisition
+2026-12-02T06:35:07.278758+00:00 END A_acquisition {'exit_code': 0, 'passed': True, 'updated_utc': '2026-12-02T06:35:07.270319+00:00'}
+RETURN ARCHIVE: /app/298a-kv-cache-compression/results/vedant_final_sprint_v3_RETURN.tgz

@@ -1,0 +1,4 @@
+evidence/** -text -diff -whitespace
+acquisition_source/** -text -diff -whitespace
+shared_source/** -text -diff -whitespace
+*.log -text -diff -whitespace

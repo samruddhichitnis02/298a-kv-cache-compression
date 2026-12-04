@@ -1,0 +1,21 @@
+{
+  "state": "finished",
+  "jobs": {
+    "A_acquisition": {
+      "exit_code": 0,
+      "passed": true,
+      "updated_utc": "2026-12-02T06:35:07.270319+00:00"
+    },
+    "B_remaining": {
+      "passed": false,
+      "skipped_by_policy": "first OOM/recovery gate failed"
+    },
+    "C_acquisition": {
+      "passed": false,
+      "skipped_by_policy": "ResidualKV setup/smoke failed; see C logs"
+    }
+  },
+  "all_commands_successful": false,
+  "note": "Command success does not substitute for final record/score review; preserve checks and raw files.",
+  "finished_utc": "2026-12-02T06:35:07.280227+00:00"
+}

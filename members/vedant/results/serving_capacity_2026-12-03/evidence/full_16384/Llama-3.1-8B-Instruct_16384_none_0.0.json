@@ -1,0 +1,48 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "press": "none",
+ "compression_ratio": 0.0,
+ "pack_bits": null,
+ "memory_budget": null,
+ "document_tokens": 16414,
+ "sessions_that_fit": 5,
+ "stopped_by": "out of memory while building the next session",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "gpu_total_gb": 34.1905,
+ "model_gb": 16.0605,
+ "gb_per_session": 2.1531,
+ "answer_at_full_occupancy": {
+  "ok": true,
+  "seconds": 1.037,
+  "tokens_per_s": 34.28396785724985,
+  "answer": "This document is a collection of two literary works: \"The Witch of Atlas\" by Percy Bysshe Shelley and \"La Grande Bretech"
+ },
+ "code_commit": null,
+ "steps": [
+  {
+   "sessions": 1,
+   "allocated_gb": 18.2205,
+   "peak_while_building_gb": 20.1788
+  },
+  {
+   "sessions": 2,
+   "allocated_gb": 20.3719,
+   "peak_while_building_gb": 22.3303
+  },
+  {
+   "sessions": 3,
+   "allocated_gb": 22.5233,
+   "peak_while_building_gb": 24.4817
+  },
+  {
+   "sessions": 4,
+   "allocated_gb": 24.6747,
+   "peak_while_building_gb": 26.6331
+  },
+  {
+   "sessions": 5,
+   "allocated_gb": 26.8261,
+   "peak_while_building_gb": 28.7845
+  }
+ ]
+}

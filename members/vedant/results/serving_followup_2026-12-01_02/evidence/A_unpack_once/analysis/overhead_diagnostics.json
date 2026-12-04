@@ -1,0 +1,104 @@
+{
+  "diagnostic_only": true,
+  "rows": [
+    {
+      "method": "kvzip_pack4_hold",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "prefill.compression",
+      "median_s": 1.0901507990201935,
+      "repeats": 3
+    },
+    {
+      "method": "kvzip_pack4_hold",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "decode.packed_unpack",
+      "median_s": 0.02528099701157771,
+      "repeats": 3
+    },
+    {
+      "method": "kvzip_pack4_hold",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "prefill.compression",
+      "median_s": 0.419571640988579,
+      "repeats": 3
+    },
+    {
+      "method": "kvzip_pack4_hold",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "decode.packed_unpack",
+      "median_s": 0.041669519181596115,
+      "repeats": 3
+    },
+    {
+      "method": "none_pack4_hold",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "decode.packed_unpack",
+      "median_s": 0.026244656968628988,
+      "repeats": 3
+    },
+    {
+      "method": "none_pack4_hold",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "decode.packed_unpack",
+      "median_s": 0.024343831930309534,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2_hold",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "prefill.compression",
+      "median_s": 0.02962239511543885,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2_hold",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "decode.packed_unpack",
+      "median_s": 0.028754189057508484,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2_hold",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "prefill.compression",
+      "median_s": 0.0230589059938211,
+      "repeats": 3
+    },
+    {
+      "method": "snapkv_pack2_hold",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "decode.packed_unpack",
+      "median_s": 0.023334394994890317,
+      "repeats": 3
+    },
+    {
+      "method": "restorekv_pack4_hold",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "prefill.compression",
+      "median_s": 1.1345690040034242,
+      "repeats": 3
+    },
+    {
+      "method": "restorekv_pack4_hold",
+      "record_id": "91dd7b7a6ead4025763812d70dc51c6674b0acf31bd5a5f0",
+      "component": "decode.packed_unpack",
+      "median_s": 0.025387103989487514,
+      "repeats": 3
+    },
+    {
+      "method": "restorekv_pack4_hold",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "prefill.compression",
+      "median_s": 0.5355248310079332,
+      "repeats": 3
+    },
+    {
+      "method": "restorekv_pack4_hold",
+      "record_id": "04429037d9380b6e9c3f7b2070992a5af10745895025113c",
+      "component": "decode.packed_unpack",
+      "median_s": 0.05100781191140413,
+      "repeats": 3
+    }
+  ],
+  "warning": "Synchronized hooks perturb timing. Compression may include reconstruction: nested totals must not be summed. Empty component list means not instrumented, not zero overhead."
+}

@@ -1,0 +1,11 @@
+case,nominal_tokens,actual_document_tokens,press,pack_bits,memory_budget,sessions,allocator_fraction,answer_check,post_job_gpu_check,model_gb,last_allocated_gb,source_commit,reused_unchanged
+full_8192,8192,8222,none,,,12,0.9,passed,passed,16.0605,29.0011,c8fa44218347c6751331564f1b9d87a586508b00,True
+snapkv_8192,8192,8222,snapkv,,,121,0.9,passed,passed,16.0605,29.3253,c8fa44218347c6751331564f1b9d87a586508b00,True
+kvzip_8192,8192,8222,kvzip,,,8,0.9,skipped by original mask-only KVzip protocol,passed,16.0605,26.8673,c8fa44218347c6751331564f1b9d87a586508b00,True
+kvzip_pack4_8192,8192,8222,kvzip,4,0.1,100,0.9,passed,passed,16.0605,27.8053,c8fa44218347c6751331564f1b9d87a586508b00,True
+restorekv_pack4_8192,8192,8222,restorekv,4,0.1,96,0.9,passed,passed,16.1025,27.3423,aa09030be2c0136e4a8638ce4b3f520c415cb224,False
+full_16384,16384,16414,none,,,5,0.9,passed,passed,16.0605,26.8261,aa09030be2c0136e4a8638ce4b3f520c415cb224,False
+snapkv_16384,16384,16414,snapkv,,,55,0.9,passed,passed,16.0605,27.9724,aa09030be2c0136e4a8638ce4b3f520c415cb224,False
+kvzip_16384,16384,16414,kvzip,,,4,0.9,skipped by original mask-only KVzip protocol,passed,16.0605,25.7633,aa09030be2c0136e4a8638ce4b3f520c415cb224,False
+kvzip_pack4_16384,16384,16414,kvzip,4,0.1,41,0.9,passed,passed,16.0605,25.4128,aa09030be2c0136e4a8638ce4b3f520c415cb224,False
+restorekv_pack4_16384,16384,16414,restorekv,4,0.1,42,0.9,passed,passed,16.1025,25.702,aa09030be2c0136e4a8638ce4b3f520c415cb224,False

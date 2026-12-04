@@ -1,0 +1,33 @@
+{
+ "args": {
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "compressor": "JitaiHao/Llama-3.1-8B-Instruct-Compressor",
+  "deltakv_repo": "/app/298a-kv-cache-compression/members/charvee/DeltaKV",
+  "data": "/app/298a-kv-cache-compression/data/processed_longbench/processed_longbench_dev.jsonl",
+  "records": "/app/298a-kv-cache-compression/harness/subsets/timing_100.json",
+  "compression_ratio": "0.9",
+  "repeats": "3",
+  "limit": "None",
+  "output_dir": "/app/298a-kv-cache-compression/results/timing/longbench"
+ },
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "code_commit": null,
+ "n_records": 100,
+ "oom": 0,
+ "versions": {
+  "torch": "2.7.1+cu128",
+  "transformers": "5.2.0"
+ },
+ "score_record_mean": 52.39,
+ "prefill_s": 1.2927,
+ "ttft_s": 7.8495,
+ "tokens_per_s": 26.5342,
+ "document_cache_share_measured": 0.3206,
+ "peak_gpu_gb": 21.96,
+ "against_one_pass_run": {
+  "records": 100,
+  "identical_predictions": 35,
+  "score_here": 52.39,
+  "score_one_pass": 50.66
+ }
+}

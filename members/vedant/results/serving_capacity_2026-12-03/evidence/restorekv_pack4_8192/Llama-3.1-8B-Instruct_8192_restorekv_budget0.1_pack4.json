@@ -1,0 +1,503 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "press": "restorekv",
+ "compression_ratio": 0.6803891997081002,
+ "pack_bits": 4,
+ "memory_budget": 0.1,
+ "document_tokens": 8222,
+ "sessions_that_fit": 96,
+ "stopped_by": "out of memory while building the next session",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "gpu_total_gb": 34.1905,
+ "model_gb": 16.1025,
+ "gb_per_session": 0.1171,
+ "answer_at_full_occupancy": {
+  "ok": true,
+  "seconds": 2.643,
+  "tokens_per_s": 12.474935309722337,
+  "answer": "This document is a collection of two literary works: \"The Witch of Atlas\" by Percy Bysshe Shelley and \"La Grande Bret\u00e8ch"
+ },
+ "code_commit": null,
+ "steps": [
+  {
+   "sessions": 1,
+   "allocated_gb": 16.2612,
+   "peak_while_building_gb": 18.6955
+  },
+  {
+   "sessions": 2,
+   "allocated_gb": 16.4127,
+   "peak_while_building_gb": 18.8452
+  },
+  {
+   "sessions": 3,
+   "allocated_gb": 16.5287,
+   "peak_while_building_gb": 18.9629
+  },
+  {
+   "sessions": 4,
+   "allocated_gb": 16.6468,
+   "peak_while_building_gb": 19.0796
+  },
+  {
+   "sessions": 5,
+   "allocated_gb": 16.7623,
+   "peak_while_building_gb": 19.1976
+  },
+  {
+   "sessions": 6,
+   "allocated_gb": 16.8759,
+   "peak_while_building_gb": 19.3111
+  },
+  {
+   "sessions": 7,
+   "allocated_gb": 16.9897,
+   "peak_while_building_gb": 19.4256
+  },
+  {
+   "sessions": 8,
+   "allocated_gb": 17.1056,
+   "peak_while_building_gb": 19.5395
+  },
+  {
+   "sessions": 9,
+   "allocated_gb": 17.2208,
+   "peak_while_building_gb": 19.654
+  },
+  {
+   "sessions": 10,
+   "allocated_gb": 17.337,
+   "peak_while_building_gb": 19.7695
+  },
+  {
+   "sessions": 11,
+   "allocated_gb": 17.4511,
+   "peak_while_building_gb": 19.8858
+  },
+  {
+   "sessions": 12,
+   "allocated_gb": 17.5683,
+   "peak_while_building_gb": 19.9986
+  },
+  {
+   "sessions": 13,
+   "allocated_gb": 17.684,
+   "peak_while_building_gb": 20.1163
+  },
+  {
+   "sessions": 14,
+   "allocated_gb": 17.7985,
+   "peak_while_building_gb": 20.2318
+  },
+  {
+   "sessions": 15,
+   "allocated_gb": 17.9127,
+   "peak_while_building_gb": 20.3467
+  },
+  {
+   "sessions": 16,
+   "allocated_gb": 18.029,
+   "peak_while_building_gb": 20.4612
+  },
+  {
+   "sessions": 17,
+   "allocated_gb": 18.1446,
+   "peak_while_building_gb": 20.5778
+  },
+  {
+   "sessions": 18,
+   "allocated_gb": 18.2586,
+   "peak_while_building_gb": 20.6943
+  },
+  {
+   "sessions": 19,
+   "allocated_gb": 18.3786,
+   "peak_while_building_gb": 20.8081
+  },
+  {
+   "sessions": 20,
+   "allocated_gb": 18.4953,
+   "peak_while_building_gb": 20.9284
+  },
+  {
+   "sessions": 21,
+   "allocated_gb": 18.6096,
+   "peak_while_building_gb": 21.0444
+  },
+  {
+   "sessions": 22,
+   "allocated_gb": 18.7292,
+   "peak_while_building_gb": 21.1582
+  },
+  {
+   "sessions": 23,
+   "allocated_gb": 18.8445,
+   "peak_while_building_gb": 21.2777
+  },
+  {
+   "sessions": 24,
+   "allocated_gb": 18.9621,
+   "peak_while_building_gb": 21.3916
+  },
+  {
+   "sessions": 25,
+   "allocated_gb": 19.0762,
+   "peak_while_building_gb": 21.5106
+  },
+  {
+   "sessions": 26,
+   "allocated_gb": 19.1922,
+   "peak_while_building_gb": 21.6237
+  },
+  {
+   "sessions": 27,
+   "allocated_gb": 19.3078,
+   "peak_while_building_gb": 21.74
+  },
+  {
+   "sessions": 28,
+   "allocated_gb": 19.4249,
+   "peak_while_building_gb": 21.8552
+  },
+  {
+   "sessions": 29,
+   "allocated_gb": 19.5425,
+   "peak_while_building_gb": 21.974
+  },
+  {
+   "sessions": 30,
+   "allocated_gb": 19.6592,
+   "peak_while_building_gb": 22.0914
+  },
+  {
+   "sessions": 31,
+   "allocated_gb": 19.7779,
+   "peak_while_building_gb": 22.2092
+  },
+  {
+   "sessions": 32,
+   "allocated_gb": 19.8948,
+   "peak_while_building_gb": 22.328
+  },
+  {
+   "sessions": 33,
+   "allocated_gb": 20.0123,
+   "peak_while_building_gb": 22.4455
+  },
+  {
+   "sessions": 34,
+   "allocated_gb": 20.1284,
+   "peak_while_building_gb": 22.5636
+  },
+  {
+   "sessions": 35,
+   "allocated_gb": 20.244,
+   "peak_while_building_gb": 22.6796
+  },
+  {
+   "sessions": 36,
+   "allocated_gb": 20.3607,
+   "peak_while_building_gb": 22.7944
+  },
+  {
+   "sessions": 37,
+   "allocated_gb": 20.4768,
+   "peak_while_building_gb": 22.9107
+  },
+  {
+   "sessions": 38,
+   "allocated_gb": 20.5929,
+   "peak_while_building_gb": 23.0261
+  },
+  {
+   "sessions": 39,
+   "allocated_gb": 20.7098,
+   "peak_while_building_gb": 23.1436
+  },
+  {
+   "sessions": 40,
+   "allocated_gb": 20.8261,
+   "peak_while_building_gb": 23.2595
+  },
+  {
+   "sessions": 41,
+   "allocated_gb": 20.9445,
+   "peak_while_building_gb": 23.3764
+  },
+  {
+   "sessions": 42,
+   "allocated_gb": 21.063,
+   "peak_while_building_gb": 23.4945
+  },
+  {
+   "sessions": 43,
+   "allocated_gb": 21.1779,
+   "peak_while_building_gb": 23.6124
+  },
+  {
+   "sessions": 44,
+   "allocated_gb": 21.2937,
+   "peak_while_building_gb": 23.7285
+  },
+  {
+   "sessions": 45,
+   "allocated_gb": 21.4096,
+   "peak_while_building_gb": 23.8443
+  },
+  {
+   "sessions": 46,
+   "allocated_gb": 21.5243,
+   "peak_while_building_gb": 23.9608
+  },
+  {
+   "sessions": 47,
+   "allocated_gb": 21.6413,
+   "peak_while_building_gb": 24.0757
+  },
+  {
+   "sessions": 48,
+   "allocated_gb": 21.7569,
+   "peak_while_building_gb": 24.192
+  },
+  {
+   "sessions": 49,
+   "allocated_gb": 21.874,
+   "peak_while_building_gb": 24.3071
+  },
+  {
+   "sessions": 50,
+   "allocated_gb": 21.9917,
+   "peak_while_building_gb": 24.4245
+  },
+  {
+   "sessions": 51,
+   "allocated_gb": 22.1075,
+   "peak_while_building_gb": 24.5417
+  },
+  {
+   "sessions": 52,
+   "allocated_gb": 22.2218,
+   "peak_while_building_gb": 24.6574
+  },
+  {
+   "sessions": 53,
+   "allocated_gb": 22.337,
+   "peak_while_building_gb": 24.7709
+  },
+  {
+   "sessions": 54,
+   "allocated_gb": 22.4537,
+   "peak_while_building_gb": 24.8857
+  },
+  {
+   "sessions": 55,
+   "allocated_gb": 22.5671,
+   "peak_while_building_gb": 25.0017
+  },
+  {
+   "sessions": 56,
+   "allocated_gb": 22.6811,
+   "peak_while_building_gb": 25.1158
+  },
+  {
+   "sessions": 57,
+   "allocated_gb": 22.8005,
+   "peak_while_building_gb": 25.2305
+  },
+  {
+   "sessions": 58,
+   "allocated_gb": 22.9178,
+   "peak_while_building_gb": 25.3492
+  },
+  {
+   "sessions": 59,
+   "allocated_gb": 23.0333,
+   "peak_while_building_gb": 25.4668
+  },
+  {
+   "sessions": 60,
+   "allocated_gb": 23.15,
+   "peak_while_building_gb": 25.5823
+  },
+  {
+   "sessions": 61,
+   "allocated_gb": 23.2679,
+   "peak_while_building_gb": 25.6989
+  },
+  {
+   "sessions": 62,
+   "allocated_gb": 23.3849,
+   "peak_while_building_gb": 25.8176
+  },
+  {
+   "sessions": 63,
+   "allocated_gb": 23.4996,
+   "peak_while_building_gb": 25.9345
+  },
+  {
+   "sessions": 64,
+   "allocated_gb": 23.6165,
+   "peak_while_building_gb": 26.0494
+  },
+  {
+   "sessions": 65,
+   "allocated_gb": 23.7355,
+   "peak_while_building_gb": 26.1661
+  },
+  {
+   "sessions": 66,
+   "allocated_gb": 23.8508,
+   "peak_while_building_gb": 26.2851
+  },
+  {
+   "sessions": 67,
+   "allocated_gb": 23.9676,
+   "peak_while_building_gb": 26.4014
+  },
+  {
+   "sessions": 68,
+   "allocated_gb": 24.0842,
+   "peak_while_building_gb": 26.5175
+  },
+  {
+   "sessions": 69,
+   "allocated_gb": 24.2024,
+   "peak_while_building_gb": 26.6352
+  },
+  {
+   "sessions": 70,
+   "allocated_gb": 24.3158,
+   "peak_while_building_gb": 26.753
+  },
+  {
+   "sessions": 71,
+   "allocated_gb": 24.4335,
+   "peak_while_building_gb": 26.8674
+  },
+  {
+   "sessions": 72,
+   "allocated_gb": 24.5486,
+   "peak_while_building_gb": 26.9843
+  },
+  {
+   "sessions": 73,
+   "allocated_gb": 24.6645,
+   "peak_while_building_gb": 27.0971
+  },
+  {
+   "sessions": 74,
+   "allocated_gb": 24.7799,
+   "peak_while_building_gb": 27.2133
+  },
+  {
+   "sessions": 75,
+   "allocated_gb": 24.8978,
+   "peak_while_building_gb": 27.3288
+  },
+  {
+   "sessions": 76,
+   "allocated_gb": 25.0129,
+   "peak_while_building_gb": 27.4469
+  },
+  {
+   "sessions": 77,
+   "allocated_gb": 25.1273,
+   "peak_while_building_gb": 27.5625
+  },
+  {
+   "sessions": 78,
+   "allocated_gb": 25.2444,
+   "peak_while_building_gb": 27.6764
+  },
+  {
+   "sessions": 79,
+   "allocated_gb": 25.3615,
+   "peak_while_building_gb": 27.7937
+  },
+  {
+   "sessions": 80,
+   "allocated_gb": 25.4775,
+   "peak_while_building_gb": 27.9107
+  },
+  {
+   "sessions": 81,
+   "allocated_gb": 25.5921,
+   "peak_while_building_gb": 28.0276
+  },
+  {
+   "sessions": 82,
+   "allocated_gb": 25.7101,
+   "peak_while_building_gb": 28.1427
+  },
+  {
+   "sessions": 83,
+   "allocated_gb": 25.8266,
+   "peak_while_building_gb": 28.2597
+  },
+  {
+   "sessions": 84,
+   "allocated_gb": 25.9437,
+   "peak_while_building_gb": 28.3767
+  },
+  {
+   "sessions": 85,
+   "allocated_gb": 26.0614,
+   "peak_while_building_gb": 28.494
+  },
+  {
+   "sessions": 86,
+   "allocated_gb": 26.1788,
+   "peak_while_building_gb": 28.6116
+  },
+  {
+   "sessions": 87,
+   "allocated_gb": 26.2954,
+   "peak_while_building_gb": 28.7299
+  },
+  {
+   "sessions": 88,
+   "allocated_gb": 26.4132,
+   "peak_while_building_gb": 28.846
+  },
+  {
+   "sessions": 89,
+   "allocated_gb": 26.5298,
+   "peak_while_building_gb": 28.9643
+  },
+  {
+   "sessions": 90,
+   "allocated_gb": 26.6472,
+   "peak_while_building_gb": 29.0805
+  },
+  {
+   "sessions": 91,
+   "allocated_gb": 26.7623,
+   "peak_while_building_gb": 29.1984
+  },
+  {
+   "sessions": 92,
+   "allocated_gb": 26.8799,
+   "peak_while_building_gb": 29.3126
+  },
+  {
+   "sessions": 93,
+   "allocated_gb": 26.9973,
+   "peak_while_building_gb": 29.4305
+  },
+  {
+   "sessions": 94,
+   "allocated_gb": 27.1111,
+   "peak_while_building_gb": 29.5472
+  },
+  {
+   "sessions": 95,
+   "allocated_gb": 27.2271,
+   "peak_while_building_gb": 29.6617
+  },
+  {
+   "sessions": 96,
+   "allocated_gb": 27.3423,
+   "peak_while_building_gb": 29.7779
+  }
+ ]
+}

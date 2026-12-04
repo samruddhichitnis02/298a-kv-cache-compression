@@ -1,0 +1,21 @@
+Preserved four verified non-RestoreKV cases with original provenance.
+Already verified: full_8192
+B FIRST CHECK PASSED. Run --run with these same settings for the remaining nine.
+RETURN ARCHIVE: /app/298a-kv-cache-compression/results/vedant_capacity_bound_RETURN.tgz
+Already verified: snapkv_8192
+Already verified: kvzip_8192
+Already verified: kvzip_pack4_8192
+2026-12-04T02:33:30.559245+00:00 START restorekv_pack4_8192
+2026-12-04T02:39:20.450177+00:00 END restorekv_pack4_8192 {'passed': True, 'sessions': 96, 'stopped_by': 'out of memory while building the next session', 'answer_check': 'passed', 'raw_result': 'Llama-3.1-8B-Instruct_8192_restorekv_budget0.1_pack4.json', 'post_job_gpu_test': {'gpu_name': 'NVIDIA GeForce RTX 5090', 'gpu_uuid': 'GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb', 'driver_memory_mib': 32607.0}, 'finished_utc': '2026-12-04T02:39:20.439672+00:00'}
+2026-12-04T02:39:20.520121+00:00 START full_16384
+2026-12-04T02:39:44.785184+00:00 END full_16384 {'passed': True, 'sessions': 5, 'stopped_by': 'out of memory while building the next session', 'answer_check': 'passed', 'raw_result': 'Llama-3.1-8B-Instruct_16384_none_0.0.json', 'post_job_gpu_test': {'gpu_name': 'NVIDIA GeForce RTX 5090', 'gpu_uuid': 'GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb', 'driver_memory_mib': 32607.0}, 'finished_utc': '2026-12-04T02:39:44.773375+00:00'}
+2026-12-04T02:39:44.862185+00:00 START snapkv_16384
+2026-12-04T02:41:27.602468+00:00 END snapkv_16384 {'passed': True, 'sessions': 55, 'stopped_by': 'out of memory while building the next session', 'answer_check': 'passed', 'raw_result': 'Llama-3.1-8B-Instruct_16384_snapkv_0.9.json', 'post_job_gpu_test': {'gpu_name': 'NVIDIA GeForce RTX 5090', 'gpu_uuid': 'GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb', 'driver_memory_mib': 32607.0}, 'finished_utc': '2026-12-04T02:41:27.595863+00:00'}
+2026-12-04T02:41:27.664420+00:00 START kvzip_16384
+2026-12-04T02:42:10.710137+00:00 END kvzip_16384 {'passed': True, 'sessions': 4, 'stopped_by': 'out of memory while building the next session', 'answer_check': 'skipped by original mask-only KVzip protocol', 'raw_result': 'Llama-3.1-8B-Instruct_16384_kvzip_0.9.json', 'post_job_gpu_test': {'gpu_name': 'NVIDIA GeForce RTX 5090', 'gpu_uuid': 'GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb', 'driver_memory_mib': 32607.0}, 'finished_utc': '2026-12-04T02:42:10.701166+00:00'}
+2026-12-04T02:42:10.777251+00:00 START kvzip_pack4_16384
+2026-12-04T02:47:22.399353+00:00 END kvzip_pack4_16384 {'passed': True, 'sessions': 41, 'stopped_by': 'out of memory while building the next session', 'answer_check': 'passed', 'raw_result': 'Llama-3.1-8B-Instruct_16384_kvzip_budget0.1_pack4.json', 'post_job_gpu_test': {'gpu_name': 'NVIDIA GeForce RTX 5090', 'gpu_uuid': 'GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb', 'driver_memory_mib': 32607.0}, 'finished_utc': '2026-12-04T02:47:22.391233+00:00'}
+2026-12-04T02:47:22.476934+00:00 START restorekv_pack4_16384
+2026-12-04T02:52:46.532350+00:00 END restorekv_pack4_16384 {'passed': True, 'sessions': 42, 'stopped_by': 'out of memory while building the next session', 'answer_check': 'passed', 'raw_result': 'Llama-3.1-8B-Instruct_16384_restorekv_budget0.1_pack4.json', 'post_job_gpu_test': {'gpu_name': 'NVIDIA GeForce RTX 5090', 'gpu_uuid': 'GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb', 'driver_memory_mib': 32607.0}, 'finished_utc': '2026-12-04T02:52:46.525159+00:00'}
+B QUEUE FINISHED: all ten cases passed under the explicit allocator limit.
+RETURN ARCHIVE: /app/298a-kv-cache-compression/results/vedant_capacity_bound_RETURN.tgz

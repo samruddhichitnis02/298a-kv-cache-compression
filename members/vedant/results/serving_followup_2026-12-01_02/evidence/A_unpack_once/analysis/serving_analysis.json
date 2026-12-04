@@ -1,0 +1,334 @@
+{
+  "protocol": "team6-serving-audit-v1",
+  "status": "ready_for_review",
+  "issues": [],
+  "expected_records_per_method": 100,
+  "table": [
+    {
+      "method": "full",
+      "records": 100,
+      "successes": 100,
+      "oom": 0,
+      "expected": 100,
+      "prefill_s": 1.1123751460212226,
+      "pack_s": 0.0,
+      "first_token_s": 0.07563774036010727,
+      "ttft_s": 1.1883165643020766,
+      "tokens_per_s": 41.42668598496332,
+      "resident_document_gb": 1.50127640576,
+      "resident_share": 1.0,
+      "unpacked_cache_gb": 0.0,
+      "unpacked_cache_gb_observed": 0.0,
+      "document_cache_during_answer_gb": 1.50127640576,
+      "codec_forecast_gb": null,
+      "prefill_overhead_vs_full": {
+        "mean_s": 0.0,
+        "ci95_s": [
+          0.0,
+          0.0
+        ],
+        "paired_records": 100,
+        "resampling_unit": "record",
+        "bootstrap_samples": 2000
+      },
+      "packing_overhead_s": 0.0,
+      "peak_gpu_gb": 24.085588992,
+      "capacity": {
+        "8192": {
+          "sessions": 11,
+          "tokens": 8192,
+          "resident_bytes_per_token_upper": 131072.0,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 3828533248,
+          "working_reserve_bytes": 3828533248,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "16384": {
+          "sessions": 5,
+          "tokens": 16384,
+          "resident_bytes_per_token_upper": 131072.0,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 3828533248,
+          "working_reserve_bytes": 3828533248,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "32768": {
+          "sessions": 2,
+          "tokens": 32768,
+          "resident_bytes_per_token_upper": 131072.0,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 3828533248,
+          "working_reserve_bytes": 3828533248,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        }
+      },
+      "memory_note": "retained cache storage measured, including metadata",
+      "mean_score_on_this_subset": 48.279998586583424
+    },
+    {
+      "method": "kvzip_pack4_hold",
+      "records": 100,
+      "successes": 100,
+      "oom": 0,
+      "expected": 100,
+      "prefill_s": 5.32408399518943,
+      "pack_s": 0.08690943083085585,
+      "first_token_s": 0.12062760149958195,
+      "ttft_s": 5.53069987979019,
+      "tokens_per_s": 29.024574544978663,
+      "resident_document_gb": 0.15006427504,
+      "resident_share": 0.09989308980741543,
+      "unpacked_cache_gb": 1.49760638976,
+      "unpacked_cache_gb_observed": 1.49760638976,
+      "document_cache_during_answer_gb": 1.6476706648000001,
+      "codec_forecast_gb": null,
+      "prefill_overhead_vs_full": {
+        "mean_s": 4.2117088491682075,
+        "ci95_s": [
+          3.4933388039776765,
+          4.972367015127238
+        ],
+        "paired_records": 100,
+        "resampling_unit": "record",
+        "bootstrap_samples": 2000
+      },
+      "packing_overhead_s": 0.08690943083085585,
+      "peak_gpu_gb": 24.085588992,
+      "capacity": {
+        "8192": {
+          "sessions": 59,
+          "tokens": 8192,
+          "resident_bytes_per_token_upper": 17278.522782996337,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 7471919856,
+          "working_reserve_bytes": 7471919856,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "16384": {
+          "sessions": 29,
+          "tokens": 16384,
+          "resident_bytes_per_token_upper": 17278.522782996337,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 7471919856,
+          "working_reserve_bytes": 7471919856,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "32768": {
+          "sessions": 14,
+          "tokens": 32768,
+          "resident_bytes_per_token_upper": 17278.522782996337,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 7471919856,
+          "working_reserve_bytes": 7471919856,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        }
+      },
+      "memory_note": "retained cache storage measured, including metadata",
+      "mean_score_on_this_subset": 52.41024561364901
+    },
+    {
+      "method": "none_pack4_hold",
+      "records": 100,
+      "successes": 100,
+      "oom": 0,
+      "expected": 100,
+      "prefill_s": 1.11330731759037,
+      "pack_s": 0.09474089937997633,
+      "first_token_s": 0.12383928488008678,
+      "ttft_s": 1.3326589051121847,
+      "tokens_per_s": 41.38845310299007,
+      "resident_document_gb": 0.46921224192,
+      "resident_share": 0.3126335005941546,
+      "unpacked_cache_gb": 1.50127640576,
+      "unpacked_cache_gb_observed": 1.50127640576,
+      "document_cache_during_answer_gb": 1.97048864768,
+      "codec_forecast_gb": null,
+      "prefill_overhead_vs_full": {
+        "mean_s": 0.0009321715691476129,
+        "ci95_s": [
+          -0.00031727695110021157,
+          0.0024616414385673123
+        ],
+        "paired_records": 100,
+        "resampling_unit": "record",
+        "bootstrap_samples": 2000
+      },
+      "packing_overhead_s": 0.09474089937997633,
+      "peak_gpu_gb": 24.085588992,
+      "capacity": {
+        "8192": {
+          "sessions": 27,
+          "tokens": 8192,
+          "resident_bytes_per_token_upper": 41555.5918367347,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 6713585664,
+          "working_reserve_bytes": 6713585664,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "16384": {
+          "sessions": 13,
+          "tokens": 16384,
+          "resident_bytes_per_token_upper": 41555.5918367347,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 6713585664,
+          "working_reserve_bytes": 6713585664,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "32768": {
+          "sessions": 6,
+          "tokens": 32768,
+          "resident_bytes_per_token_upper": 41555.5918367347,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 6713585664,
+          "working_reserve_bytes": 6713585664,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        }
+      },
+      "memory_note": "retained cache storage measured, including metadata",
+      "mean_score_on_this_subset": 50.7475490958036
+    },
+    {
+      "method": "snapkv_pack2_hold",
+      "records": 100,
+      "successes": 100,
+      "oom": 0,
+      "expected": 100,
+      "prefill_s": 1.1634251753803984,
+      "pack_s": 0.0805559560090478,
+      "first_token_s": 0.09285870700958185,
+      "ttft_s": 1.3400209029688268,
+      "tokens_per_s": 43.14011409518825,
+      "resident_document_gb": 0.15005130752,
+      "resident_share": 0.09989886876774286,
+      "unpacked_cache_gb": 0.79991668736,
+      "unpacked_cache_gb_observed": 0.79991668736,
+      "document_cache_during_answer_gb": 0.9499679948799999,
+      "codec_forecast_gb": null,
+      "prefill_overhead_vs_full": {
+        "mean_s": 0.051050029359175825,
+        "ci95_s": [
+          0.04560953268810408,
+          0.057097540928807575
+        ],
+        "paired_records": 100,
+        "resampling_unit": "record",
+        "bootstrap_samples": 2000
+      },
+      "packing_overhead_s": 0.0805559560090478,
+      "peak_gpu_gb": 22.126455808,
+      "capacity": {
+        "8192": {
+          "sessions": 95,
+          "tokens": 8192,
+          "resident_bytes_per_token_upper": 13106.939881456394,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 5646344192,
+          "working_reserve_bytes": 5646344192,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "16384": {
+          "sessions": 47,
+          "tokens": 16384,
+          "resident_bytes_per_token_upper": 13106.939881456394,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 5646344192,
+          "working_reserve_bytes": 5646344192,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "32768": {
+          "sessions": 23,
+          "tokens": 32768,
+          "resident_bytes_per_token_upper": 13106.939881456394,
+          "model_bytes": 16060523520,
+          "observed_peak_excess_bytes": 5646344192,
+          "working_reserve_bytes": 5646344192,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        }
+      },
+      "memory_note": "retained cache storage measured, including metadata",
+      "mean_score_on_this_subset": 45.08979993907432
+    },
+    {
+      "method": "restorekv_pack4_hold",
+      "records": 100,
+      "successes": 100,
+      "oom": 0,
+      "expected": 100,
+      "prefill_s": 5.39184986770968,
+      "pack_s": 0.08767630877046032,
+      "first_token_s": 0.12143393023958197,
+      "ttft_s": 5.6005853992691845,
+      "tokens_per_s": 28.020591224687443,
+      "resident_document_gb": 0.15006168944,
+      "resident_share": 0.099885941417934,
+      "unpacked_cache_gb": 1.4986497228800002,
+      "unpacked_cache_gb_observed": 1.4986497228800002,
+      "document_cache_during_answer_gb": 1.6487114123200002,
+      "codec_forecast_gb": null,
+      "prefill_overhead_vs_full": {
+        "mean_s": 4.279474721688457,
+        "ci95_s": [
+          3.5562026901886568,
+          5.042871263929118
+        ],
+        "paired_records": 100,
+        "resampling_unit": "record",
+        "bootstrap_samples": 2000
+      },
+      "packing_overhead_s": 0.08767630877046032,
+      "peak_gpu_gb": 24.127597568,
+      "capacity": {
+        "8192": {
+          "sessions": 59,
+          "tokens": 8192,
+          "resident_bytes_per_token_upper": 17280.136793504218,
+          "model_bytes": 16102532096,
+          "observed_peak_excess_bytes": 7471872752,
+          "working_reserve_bytes": 7471872752,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "16384": {
+          "sessions": 29,
+          "tokens": 16384,
+          "resident_bytes_per_token_upper": 17280.136793504218,
+          "model_bytes": 16102532096,
+          "observed_peak_excess_bytes": 7471872752,
+          "working_reserve_bytes": 7471872752,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        },
+        "32768": {
+          "sessions": 14,
+          "tokens": 32768,
+          "resident_bytes_per_token_upper": 17280.136793504218,
+          "model_bytes": 16102532096,
+          "observed_peak_excess_bytes": 7471872752,
+          "working_reserve_bytes": 7471872752,
+          "fixed_2gb_assumption_supported": false,
+          "kind": "capacity planning estimate; shared workspace; concurrency/latency SLO not measured"
+        }
+      },
+      "memory_note": "retained cache storage measured, including metadata",
+      "mean_score_on_this_subset": 50.39107433451715
+    }
+  ],
+  "definitions": {
+    "TTFT": "prefill + packing + question-to-first-token; excludes tokenization/model loading/diagnostic inventory",
+    "decompression": "included in native decode speed; synchronized probe timings reported separately",
+    "confidence_intervals": "paired record bootstrap; not independent generation runs",
+    "capacity": "analytical estimate with observed peak-excess reserve; not measured concurrency"
+  }
+}

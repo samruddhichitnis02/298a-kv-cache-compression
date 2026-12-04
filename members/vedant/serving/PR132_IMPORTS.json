@@ -1,0 +1,10 @@
+{
+  "pr": 132,
+  "repository": "samruddhichitnis02/298a-kv-cache-compression",
+  "revision": "ee1dd534897c34cf2e2236513b56ba856b1a5d2c",
+  "files": {
+    "harness/serve.py": "6b285af16f4408496ee372154c24bfcaf22acb9d0397cb60dd251defd32fd3e3",
+    "harness/capacity.py": "9528ef4287bd1db241a476575d3a9311460c383b90dea40f018afe9c373e9729",
+    "members/charvee/run_residualkv_timing.py": "c0cd1a35b214914a0137670a39d49c6831a2a281cbb5e28b70e3099e63a7bb21"
+  }
+}

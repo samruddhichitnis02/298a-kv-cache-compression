@@ -1,0 +1,6 @@
+{
+  "model": "meta-llama/Llama-3.1-8B-Instruct",
+  "model_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "adapter_repo": "higokri/RestoreKV-Llama-3.1-8B-Instruct",
+  "adapter_revision": "45e50cc206f5805a841bf3b87384fe88c2b8f5da"
+}

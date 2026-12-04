@@ -1,0 +1,24 @@
+{
+  "prior_directory": "/app/298a-kv-cache-compression/results/vedant_capacity_retry_tokenizerfix",
+  "source_fingerprint": "09888f970d40b124287c724988e6753e2053fe48db58591a4d91459be7d39cbb",
+  "cases": {
+    "full_8192": {
+      "result_sha256": "f0bb22a8df681be3b380738213b44fa54aeab183b4959f4fe45f705245134926",
+      "provenance_sha256": "3cb62996c54ae906187cba2609c5f9bfd6454c1d207e1ca0e9c663cc6e1152c4"
+    },
+    "snapkv_8192": {
+      "result_sha256": "e4fc1c9305789743a2a380a6e01949eff1c862791d82d5d7c76ce1ca15fcc687",
+      "provenance_sha256": "46b87ba527cf29720418072c6e4c44e3d7ef6c112cfbbc2954b17215ca051f04"
+    },
+    "kvzip_8192": {
+      "result_sha256": "9728dbdcead4793c48dac21be7af3f5a1750d0e0b0ec42195d327c264cd9d41b",
+      "provenance_sha256": "56d065dc6e0325b039e762af1c5a328851cb0eefa41bdfc89fea2e6d815f187a"
+    },
+    "kvzip_pack4_8192": {
+      "result_sha256": "5d1578e9d8a7d2c1d8f8de25b78e821e991f6bc3e7b0b02950addf9c9492600e",
+      "provenance_sha256": "bbe0603685babc4546b1adc5b3b02055684cbe0b3ca1eda44eebd93e83915ff3"
+    }
+  },
+  "original_provenance_preserved": true,
+  "scope": "Only four non-RestoreKV cases reused; RestoreKV device initialization is the sole inference change."
+}

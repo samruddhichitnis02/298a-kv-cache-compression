@@ -1,2 +1,7 @@
 /data
 __pycache__/
+
+# Runtime lock for the serving acquisition queue
+.vedant_serving.lock
+
+.vedant_final_sprint.lock

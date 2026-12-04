@@ -1,0 +1,184 @@
+{
+  "state": "finished",
+  "jobs": {
+    "smoke/full": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T04:14:25.769802+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": {
+        "passed": true,
+        "identical_predictions": 2,
+        "reference_sha256": "be9ecac9e6a49325945fc3b51ef25efe3ee03a64fa0db886ee5ab5c0a1110c87",
+        "reference": "/app/298a-kv-cache-compression/results/vedant_serving_hybrids/smoke/full_timing.jsonl"
+      }
+    },
+    "smoke/kvzip_pack4_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T04:14:28.259169+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": {
+        "passed": true,
+        "identical_predictions": 2,
+        "reference_sha256": "6e174832a45a5009a6ecccbffa89f807ad3460f9451bbedd1af533f5cfd5f1c8",
+        "reference": "/app/298a-kv-cache-compression/results/vedant_serving_hybrids/smoke/kvzip_pack4_timing.jsonl"
+      }
+    },
+    "smoke/none_pack4_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T04:14:30.795068+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": {
+        "passed": true,
+        "identical_predictions": 2,
+        "reference_sha256": "b817de6870f9f59bc8e010510cc7e9419d842c3e465a6d60b77372c2de495942",
+        "reference": "/app/298a-kv-cache-compression/results/vedant_serving_hybrids/smoke/none_pack4_timing.jsonl"
+      }
+    },
+    "smoke/snapkv_pack2_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T04:14:33.423464+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": {
+        "passed": true,
+        "identical_predictions": 2,
+        "reference_sha256": "f641c086e715c0b7dde888a543dc64f9fce21a619087b4a471649bdcfd72e4a8",
+        "reference": "/app/298a-kv-cache-compression/results/vedant_serving_hybrids/smoke/snapkv_pack2_timing.jsonl"
+      }
+    },
+    "smoke/restorekv_pack4_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T04:14:35.908328+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": {
+        "passed": true,
+        "identical_predictions": 2,
+        "reference_sha256": "20e7e1c163ab1f7dc0e4d8df881d5b5f5aebd8afc00811afc45885fe5845914e",
+        "reference": "/app/298a-kv-cache-compression/results/vedant_serving_lab/smoke/restorekv_pack4_timing.jsonl"
+      }
+    },
+    "timing/full": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T04:31:37.586824+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "timing/kvzip_pack4_hold": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T05:14:05.736460+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "timing/none_pack4_hold": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T05:32:06.872368+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "timing/snapkv_pack2_hold": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T05:49:32.986115+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "timing/restorekv_pack4_hold": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T06:32:48.828200+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "profiles/full": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T06:33:10.068764+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "profiles/kvzip_pack4_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T06:33:47.131864+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "profiles/none_pack4_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T06:34:08.337425+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "profiles/snapkv_pack2_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T06:34:27.634013+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    },
+    "profiles/restorekv_pack4_hold": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-02T06:35:05.239178+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false,
+      "prediction_equivalence": null
+    }
+  },
+  "finished_utc": "2026-12-02T06:35:06.051740+00:00",
+  "suite": "hold",
+  "required_jobs_successful": true,
+  "all_jobs_successful": true
+}

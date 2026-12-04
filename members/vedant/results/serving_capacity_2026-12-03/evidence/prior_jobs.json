@@ -1,0 +1,59 @@
+{
+  "full_8192": {
+    "passed": true,
+    "sessions": 12,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_none_0.0.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:47:57.026158+00:00"
+  },
+  "snapkv_8192": {
+    "passed": true,
+    "sessions": 121,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_snapkv_0.9.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:49:48.235372+00:00"
+  },
+  "kvzip_8192": {
+    "passed": true,
+    "sessions": 8,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "skipped by original mask-only KVzip protocol",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_kvzip_0.9.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:50:27.990194+00:00"
+  },
+  "kvzip_pack4_8192": {
+    "passed": true,
+    "sessions": 100,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_kvzip_budget0.1_pack4.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:56:17.703951+00:00"
+  },
+  "restorekv_pack4_8192": {
+    "passed": false,
+    "error": "RuntimeError('Capacity process exited 1; driver errors are not counted as OOM')",
+    "finished_utc": "2026-12-04T01:56:33.407934+00:00"
+  }
+}

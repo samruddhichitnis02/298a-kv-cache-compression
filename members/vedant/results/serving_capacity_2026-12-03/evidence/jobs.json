@@ -1,0 +1,140 @@
+{
+  "full_8192": {
+    "passed": true,
+    "sessions": 12,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_none_0.0.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:47:57.026158+00:00",
+    "reused_without_remeasurement": true,
+    "acquisition_source_commit": "c8fa44218347c6751331564f1b9d87a586508b00"
+  },
+  "snapkv_8192": {
+    "passed": true,
+    "sessions": 121,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_snapkv_0.9.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:49:48.235372+00:00",
+    "reused_without_remeasurement": true,
+    "acquisition_source_commit": "c8fa44218347c6751331564f1b9d87a586508b00"
+  },
+  "kvzip_8192": {
+    "passed": true,
+    "sessions": 8,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "skipped by original mask-only KVzip protocol",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_kvzip_0.9.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:50:27.990194+00:00",
+    "reused_without_remeasurement": true,
+    "acquisition_source_commit": "c8fa44218347c6751331564f1b9d87a586508b00"
+  },
+  "kvzip_pack4_8192": {
+    "passed": true,
+    "sessions": 100,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_kvzip_budget0.1_pack4.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T01:56:17.703951+00:00",
+    "reused_without_remeasurement": true,
+    "acquisition_source_commit": "c8fa44218347c6751331564f1b9d87a586508b00"
+  },
+  "restorekv_pack4_8192": {
+    "passed": true,
+    "sessions": 96,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_8192_restorekv_budget0.1_pack4.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T02:39:20.439672+00:00"
+  },
+  "full_16384": {
+    "passed": true,
+    "sessions": 5,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_16384_none_0.0.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T02:39:44.773375+00:00"
+  },
+  "snapkv_16384": {
+    "passed": true,
+    "sessions": 55,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_16384_snapkv_0.9.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T02:41:27.595863+00:00"
+  },
+  "kvzip_16384": {
+    "passed": true,
+    "sessions": 4,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "skipped by original mask-only KVzip protocol",
+    "raw_result": "Llama-3.1-8B-Instruct_16384_kvzip_0.9.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T02:42:10.701166+00:00"
+  },
+  "kvzip_pack4_16384": {
+    "passed": true,
+    "sessions": 41,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_16384_kvzip_budget0.1_pack4.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T02:47:22.391233+00:00"
+  },
+  "restorekv_pack4_16384": {
+    "passed": true,
+    "sessions": 42,
+    "stopped_by": "out of memory while building the next session",
+    "answer_check": "passed",
+    "raw_result": "Llama-3.1-8B-Instruct_16384_restorekv_budget0.1_pack4.json",
+    "post_job_gpu_test": {
+      "gpu_name": "NVIDIA GeForce RTX 5090",
+      "gpu_uuid": "GPU-38ba4f51-a57b-4ca5-e2ab-74396ae57bdb",
+      "driver_memory_mib": 32607.0
+    },
+    "finished_utc": "2026-12-04T02:52:46.525159+00:00"
+  }
+}

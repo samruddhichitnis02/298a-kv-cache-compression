@@ -90,6 +90,10 @@ class PackedLayer(DynamicLayer):
             self.v_store = self._quantize(v, None, key=False)
         self.keys = keys.new_zeros((1, self.heads, 0, self.dim))
         self.values = values.new_zeros((1, self.heads, 0, self.dim))
+        # hold_unpacked: unpack once when a question arrives and keep that copy until the answer is
+        # dropped again (crop). Decoding then runs at normal speed, at the price of holding the
+        # unpacked copy while answering. Off: unpack at every decoding step, never hold the copy.
+        self.hold_unpacked, self._awake = False, None
 
     # ---- layout -----------------------------------------------------------------------------
     def _rows(self):
@@ -165,7 +169,12 @@ class PackedLayer(DynamicLayer):
     def update(self, key_states, value_states, cache_kwargs=None):
         self.keys = torch.cat([self.keys, key_states], dim=-2)
         self.values = torch.cat([self.values, value_states], dim=-2)
-        keys, values = self.unpack()
+        if self.hold_unpacked:
+            if self._awake is None:
+                self._awake = self.unpack()
+            keys, values = self._awake
+        else:
+            keys, values = self.unpack()
         return torch.cat([keys, self.keys], dim=-2), torch.cat([values, self.values], dim=-2)
 
     def get_seq_length(self):
@@ -175,6 +184,11 @@ class PackedLayer(DynamicLayer):
         """Drop tokens added after packing, keeping `max_length - width` of them (0 if smaller)."""
         tail = max(int(max_length) - self.width, 0)
         self.keys, self.values = self.keys[..., :tail, :], self.values[..., :tail, :]
+        self._awake = None      # the answer is gone, so is the unpacked copy
+
+    def unpacked_nbytes(self):
+        """Bytes of the padded copy the model attends to while an answer is decoded."""
+        return 2 * self.heads * self.width * self.dim * self.keys.element_size()
 
     def nbytes(self):
         """Bytes held by this layer: the packed store plus the unpacked tokens added later."""
@@ -203,12 +217,17 @@ def attention_layers(model):
 
 
 @torch.no_grad()
-def pack_cache(model, cache, bits=16, group_size=GROUP_SIZE):
+def pack_cache(model, cache, bits=16, group_size=GROUP_SIZE, hold_unpacked=False):
     """Replace every layer of `cache` with a PackedLayer holding only the kept pairs.
 
     Call it after prefill and before decoding. Pairs hidden by a press through
     `module.masked_key_indices` are dropped; presses that already removed tokens keep everything
     that is left. Returns the packed size and what was kept.
+
+    hold_unpacked  False: the cache is unpacked at every decoding step and the unpacked copy is never
+                   kept. True: it is unpacked once when a question arrives and that copy is kept until
+                   the answer is dropped, so decoding is fast and the cache is small only between
+                   questions. Both give the same output.
     """
     modules = attention_layers(model)
     layers, kept_slots, total_slots = [], 0, 0
@@ -228,11 +247,13 @@ def pack_cache(model, cache, bits=16, group_size=GROUP_SIZE):
     width = max(layer.width for layer in layers)
     for index, (module, layer) in enumerate(zip(modules, layers)):
         layer.set_width(width)
+        layer.hold_unpacked = hold_unpacked
         batch, head, seq = layer.padded_slots()
         module.masked_key_indices = (batch, head, seq) if head.numel() else None
         cache.layers[index] = layer
     return {"bits": bits, "packed_bytes": sum(layer.nbytes() for layer in layers), "kept_slots": kept_slots,
-            "total_slots": total_slots, "width": width}
+            "total_slots": total_slots, "width": width, "hold_unpacked": hold_unpacked,
+            "unpacked_bytes": sum(layer.unpacked_nbytes() for layer in layers)}
 
 
 def clear_masks(model):
@@ -374,13 +395,14 @@ def tokenize(pipe, context, questions, answer_prefix=""):
 
 
 def serve(pipe, press, context, questions, answer_prefix="", max_new_tokens=50, pack_bits=None,
-          memory_budget=None, chunk=None):
+          memory_budget=None, chunk=None, hold_unpacked=False):
     """Compress `context` once and answer every question from the same cache.
 
     pack_bits      None leaves the cache as the press left it; 16, 8, 4 or 2 packs it (see pack_cache).
     memory_budget  with pack_bits: fraction of the full document cache the packed cache may use. The
                    press's eviction ratio is set per document to hit it. Without it the press keeps
                    its own compression_ratio.
+    hold_unpacked  with pack_bits: unpack once per question instead of at every step (see pack_cache).
     Returns a dict with the answers, per-question timings, and the measured cache size.
     """
     model, device = pipe.model, pipe.model.device
@@ -398,7 +420,7 @@ def serve(pipe, press, context, questions, answer_prefix="", max_new_tokens=50, 
         sync(device)
         prefilled = time.perf_counter()
         full_bytes = _full_bytes(model, context_ids.shape[1])
-        packed = pack_cache(model, cache, pack_bits) if pack_bits else None
+        packed = pack_cache(model, cache, pack_bits, hold_unpacked=hold_unpacked) if pack_bits else None
         sync(device)
         packed_at = time.perf_counter()
         document_bytes = cache_nbytes(cache)

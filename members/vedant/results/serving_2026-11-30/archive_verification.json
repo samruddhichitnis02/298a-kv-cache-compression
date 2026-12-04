@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "aa37639c2d791671d63a546124653cc0ffd4103df4f61c005d0e5e1020273367",
+  "jobs_verified": 24,
+  "timing_rows": 800,
+  "timed_repeats": 2400,
+  "oom": 0,
+  "same_gpu_session_model_dtype": true,
+  "same_timing_ids": true,
+  "manifest_and_summary_checks_passed": true,
+  "independently_rescored_predictions": 800,
+  "recomputed_analysis_matches": true
+}

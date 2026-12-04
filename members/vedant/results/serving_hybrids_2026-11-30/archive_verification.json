@@ -1,0 +1,16 @@
+{
+  "archive_sha256": "13ee3669077b950140be28c44f869fcf3456a6fb09de1fb5c80c3ac57afc6b73",
+  "jobs_verified": 15,
+  "timing_rows": 500,
+  "timed_repeats": 1500,
+  "oom": 0,
+  "same_gpu_session_model_dtype": true,
+  "same_timing_ids": true,
+  "manifest_and_summary_checks_passed": true,
+  "credential_pattern_scan_passed": true,
+  "triattention_run": false,
+  "independently_rescored_predictions": 500,
+  "recomputed_analysis_matches": true,
+  "source_matches_commit": "681d7335b7165f6ffb46115a1504506afb7353cd",
+  "fresh_anchor_predictions_identical_to_previous": 100
+}

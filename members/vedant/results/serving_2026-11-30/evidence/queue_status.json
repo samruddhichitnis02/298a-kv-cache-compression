@@ -1,0 +1,151 @@
+{
+  "state": "finished",
+  "jobs": {
+    "smoke/full": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:25:48.819476+00:00"
+    },
+    "smoke/snapkv": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:26:03.747450+00:00"
+    },
+    "smoke/kvzip": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:26:23.998321+00:00"
+    },
+    "smoke/restorekv": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:26:45.829029+00:00"
+    },
+    "smoke/rdkv": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:27:03.571553+00:00"
+    },
+    "smoke/triattention": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:27:23.667438+00:00"
+    },
+    "smoke/restorekv_pack4": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:27:47.510428+00:00"
+    },
+    "smoke/turboquant_mse_3bit": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:28:02.926770+00:00"
+    },
+    "timing/full": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T18:44:48.941009+00:00"
+    },
+    "timing/snapkv": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T19:01:04.977255+00:00"
+    },
+    "timing/kvzip": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T19:46:10.673548+00:00"
+    },
+    "timing/restorekv": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T20:33:17.858464+00:00"
+    },
+    "timing/rdkv": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T21:01:29.265121+00:00"
+    },
+    "timing/triattention": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T21:35:02.513733+00:00"
+    },
+    "timing/restorekv_pack4": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:31:03.310385+00:00"
+    },
+    "timing/turboquant_mse_3bit": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:50:34.484785+00:00"
+    },
+    "profiles/full": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:50:53.153710+00:00"
+    },
+    "profiles/snapkv": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:51:11.574768+00:00"
+    },
+    "profiles/kvzip": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:51:44.710835+00:00"
+    },
+    "profiles/restorekv": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:52:23.554491+00:00"
+    },
+    "profiles/rdkv": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:52:50.934231+00:00"
+    },
+    "profiles/triattention": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:53:23.024140+00:00"
+    },
+    "profiles/restorekv_pack4": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:54:08.972489+00:00"
+    },
+    "profiles/turboquant_mse_3bit": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-11-30T22:54:30.533365+00:00"
+    }
+  },
+  "finished_utc": "2026-11-30T22:54:31.846258+00:00",
+  "all_jobs_successful": true
+}

@@ -31,3 +31,19 @@ htmlcov/
 # Version the verified Semester 1 evidence and regenerated figures.
 !results/sem1/
 !results/sem1/**
+
+# Version the verified November 30 serving study and reviewer evidence.
+!results/serving_2026-11-30/
+!results/serving_2026-11-30/**
+
+# Verified fresh-anchor hybrid timing session.
+!results/serving_hybrids_2026-11-30/
+!results/serving_hybrids_2026-11-30/**
+
+# Verified unpack-once and ResidualKV follow-up; preserve the capacity failure.
+!results/serving_followup_2026-12-01_02/
+!results/serving_followup_2026-12-01_02/**
+
+# Verified measured-capacity acquisition under a common allocator limit.
+!results/serving_capacity_2026-12-03/
+!results/serving_capacity_2026-12-03/**

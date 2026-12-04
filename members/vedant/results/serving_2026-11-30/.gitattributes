@@ -1,0 +1,4 @@
+# Preserve original acquisition bytes, including CSV line endings and diagnostic whitespace.
+evidence/** -text -whitespace
+acquisition_source/** -text
+serving_queue.log -text -whitespace

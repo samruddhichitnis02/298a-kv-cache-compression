@@ -1,0 +1,4 @@
+# Preserve original acquisition bytes and whitespace for SHA256 verification.
+evidence/** -text -whitespace
+acquisition_source/** -text
+serving_hybrids.log -text -whitespace

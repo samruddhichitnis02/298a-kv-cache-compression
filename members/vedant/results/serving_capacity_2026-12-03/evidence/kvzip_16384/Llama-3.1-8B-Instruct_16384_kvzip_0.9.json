@@ -1,0 +1,38 @@
+{
+ "model": "meta-llama/Llama-3.1-8B-Instruct",
+ "press": "kvzip",
+ "compression_ratio": 0.9,
+ "pack_bits": null,
+ "memory_budget": null,
+ "document_tokens": 16414,
+ "sessions_that_fit": 4,
+ "stopped_by": "out of memory while building the next session",
+ "gpu": "NVIDIA GeForce RTX 5090",
+ "gpu_total_gb": 34.1905,
+ "model_gb": 16.0605,
+ "gb_per_session": 2.4257,
+ "answer_at_full_occupancy": null,
+ "code_commit": null,
+ "steps": [
+  {
+   "sessions": 1,
+   "allocated_gb": 18.4924,
+   "peak_while_building_gb": 20.1788
+  },
+  {
+   "sessions": 2,
+   "allocated_gb": 20.916,
+   "peak_while_building_gb": 22.6022
+  },
+  {
+   "sessions": 3,
+   "allocated_gb": 23.3395,
+   "peak_while_building_gb": 25.0263
+  },
+  {
+   "sessions": 4,
+   "allocated_gb": 25.7633,
+   "peak_while_building_gb": 27.4499
+  }
+ ]
+}

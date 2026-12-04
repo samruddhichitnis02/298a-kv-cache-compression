@@ -1,0 +1,144 @@
+{
+  "state": "finished",
+  "jobs": {
+    "smoke/full": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T01:58:48.501902+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "smoke/kvzip_pack4": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T01:59:12.283832+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "smoke/none_pack4": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T01:59:30.821505+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "smoke/snapkv_pack2": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T01:59:47.263782+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "smoke/rdkv_packed": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T02:00:09.112285+00:00",
+      "optional": true,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "timing/full": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T02:16:41.214778+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "timing/kvzip_pack4": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T03:11:46.668093+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "timing/none_pack4": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T03:46:58.917317+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "timing/snapkv_pack2": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T04:17:41.521764+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "timing/rdkv_packed": {
+      "exit_code": 0,
+      "records": 100,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T04:50:48.922200+00:00",
+      "optional": true,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "profiles/full": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T04:51:07.880416+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "profiles/kvzip_pack4": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T04:51:53.526190+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "profiles/none_pack4": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T04:52:24.337583+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "profiles/snapkv_pack2": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T04:52:51.359860+00:00",
+      "optional": false,
+      "timed_out": false,
+      "invalid_output": false
+    },
+    "profiles/rdkv_packed": {
+      "exit_code": 0,
+      "records": 2,
+      "all_successful": true,
+      "updated_utc": "2026-12-01T04:53:27.871619+00:00",
+      "optional": true,
+      "timed_out": false,
+      "invalid_output": false
+    }
+  },
+  "finished_utc": "2026-12-01T04:53:28.718673+00:00",
+  "suite": "hybrid",
+  "required_jobs_successful": true,
+  "all_jobs_successful": true
+}

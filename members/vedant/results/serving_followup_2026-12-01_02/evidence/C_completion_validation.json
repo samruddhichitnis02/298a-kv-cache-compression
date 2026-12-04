@@ -1,0 +1,7 @@
+{
+  "records": 100,
+  "repeats": 3,
+  "oom": 0,
+  "record_ids_verified": true,
+  "B_status": "blocked: repeated CUDA device-not-ready error"
+}
