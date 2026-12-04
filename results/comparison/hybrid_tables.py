@@ -2,8 +2,9 @@
 
     python results/comparison/hybrid_tables.py
 
-Reads the hybrid runs in results/hybrid/longbench (400 records, 25 per task), the baseline full-cache
-run, and the TurboQuant and ResidualKV runs, all restricted to the same 400 records. Writes
+Reads the hybrid runs in results/hybrid/longbench (400 records, 25 per task), the TriAttention runs with
+the train-split calibration in results/hybrid/longbench_tri_recal, the baseline full-cache run, and the
+TurboQuant and ResidualKV runs, all restricted to the same 400 records. Writes
 results/comparison/HYBRID.md. Differences are paired over records, with a 95% bootstrap interval
 resampled within each task (2,000 resamples, fixed seed).
 """
@@ -15,6 +16,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[2]
 HYBRID = REPO / "results/hybrid/longbench"
+TRI_RECAL = REPO / "results/hybrid/longbench_tri_recal"     # TriAttention, train-split calibration
 MODEL = "Llama-3.1-8B-Instruct_"
 CATEGORIES = {
     "Single-doc QA": ["narrativeqa", "qasper", "multifieldqa_en"],
@@ -69,6 +71,10 @@ def signed(triple):
 
 def main():
     runs = {p.stem.replace(MODEL, ""): load(p) for p in sorted(HYBRID.glob("*.jsonl"))}
+    # The train-split calibration is TriAttention's main setup; the first calibration is kept as its own row.
+    for bits in (16, 4, 2):
+        runs[f"triattention_firstcal_budget0.1_pack{bits}"] = runs.pop(f"triattention_budget0.1_pack{bits}")
+        runs[f"triattention_budget0.1_pack{bits}"] = load(TRI_RECAL / f"{MODEL}triattention_budget0.1_pack{bits}.jsonl")
     ids = sorted(set.intersection(*(set(r) for r in runs.values())))
     full = load(REPO / "results/longbench" / f"{MODEL}none_0.0.jsonl")
     assert all(i in full for i in ids)
@@ -80,7 +86,7 @@ def main():
           f"the same records in every row. Uncompressed model on these records: **{full_score:.2f}**.",
           "Cache size is measured from the tensors the packed cache holds, as a share of the full document cache. "
           "Intervals are 95%, paired over records.", "",
-          "## One byte budget, three ways to spend it", "",
+          "## One byte budget (10%), three ways to spend it", "",
           "| Method | Eviction only | Evict + 4-bit | Evict + 2-bit | Best hybrid minus eviction only | Best hybrid minus full cache |",
           "|---|---|---|---|---|---|"]
     best = {}
@@ -90,21 +96,49 @@ def main():
         best[name] = (e, top)
         md.append(f"| {name} | {macro(e, ids):.2f} | {macro(h4, ids):.2f} | {macro(h2, ids):.2f} | "
                   f"{signed(paired(top, e, ids))} | {signed(paired(top, full, ids))} |")
+    e, h4, h2 = (runs[f"triattention_firstcal_budget0.1_pack{b}"] for b in (16, 4, 2))
+    top = max((h4, h2), key=lambda r: macro(r, ids))
+    md.append(f"| TriAttention, first calibration | {macro(e, ids):.2f} | {macro(h4, ids):.2f} | {macro(h2, ids):.2f} | "
+              f"{signed(paired(top, e, ids))} | {signed(paired(top, full, ids))} |")
     e, h = runs["rdkv_0.9_bits0-16_packed"], runs["rdkv_0.9_packed"]
     best["RDKV"] = (e, h)
     md += [f"| RDKV | {macro(e, ids):.2f} | mixed bit-widths: {macro(h, ids):.2f} | | {signed(paired(h, e, ids))} | "
            f"{signed(paired(h, full, ids))} |", "",
            "Measured size of each run:", "", "| Run | Tokens dropped | Measured cache |", "|---|---|---|"]
-    for name, run in runs.items():
+    for name, run in sorted(runs.items()):
         dropped = [run[i].get("eviction_ratio") for i in ids if run[i].get("eviction_ratio") is not None]
         md.append(f"| `{name}` | {f'{100 * sum(dropped) / len(dropped):.0f}%' if dropped else 'n/a'} | {share(run, ids):.2f}% |")
+
+    md += ["", "TriAttention's train-split calibration against its first calibration, same records and budget:", "",
+           "| Strategy | Train-split calibration | First calibration | Difference |", "|---|---|---|---|"]
+    for bits, label in ((16, "Eviction only"), (4, "Evict + 4-bit"), (2, "Evict + 2-bit")):
+        new, old = runs[f"triattention_budget0.1_pack{bits}"], runs[f"triattention_firstcal_budget0.1_pack{bits}"]
+        md.append(f"| {label} | {macro(new, ids):.2f} | {macro(old, ids):.2f} | {signed(paired(new, old, ids))} |")
+
+    md += ["", "## Three budgets: 5%, 10% and 20%", "",
+           "| Budget | Method | Eviction only | Evict + 4-bit | Evict + 2-bit | 4-bit minus eviction only | 2-bit minus eviction only | 4-bit minus full cache |",
+           "|---|---|---|---|---|---|---|---|"]
+    for budget in ("0.05", "0.1", "0.2"):
+        for key, name in METHODS[:2]:
+            e, h4, h2 = (runs[f"{key}_budget{budget}_pack{b}"] for b in (16, 4, 2))
+            md.append(f"| {100 * float(budget):.0f}% | {name} | {macro(e, ids):.2f} | {macro(h4, ids):.2f} | {macro(h2, ids):.2f} | "
+                      f"{signed(paired(h4, e, ids))} | {signed(paired(h2, e, ids))} | {signed(paired(h4, full, ids))} |")
+    same = {name: sum(runs[f"{key}_budget0.2_pack2"][i]["prediction"] == runs["none_0.0_pack2"][i]["prediction"] for i in ids)
+            for key, name in METHODS[:2]}
+    md += ["", f"At 20% with 2 bits nothing is dropped, because the whole cache at 2 bits is {share(runs['none_0.0_pack2'], ids):.1f}%. "
+           "Answers identical to 2-bit with nothing dropped: "
+           + ", ".join(f"{name} {n} of {len(ids)}" for name, n in same.items()) + "."]
 
     md += ["", "## Against quantization with nothing dropped", "",
            "| Setting | Cache size | Score | Minus full cache |", "|---|---|---|---|"]
     table = [(share(runs["none_0.0_pack4"], ids), "4-bit, nothing dropped (measured)", runs["none_0.0_pack4"]),
              (share(runs["none_0.0_pack2"], ids), "2-bit, nothing dropped (measured)", runs["none_0.0_pack2"]),
              (share(runs["kvzip_budget0.1_pack4"], ids), "KVzip, evict + 4-bit (measured)", runs["kvzip_budget0.1_pack4"]),
-             (share(runs["restorekv_budget0.1_pack4"], ids), "RestoreKV, evict + 4-bit (measured)", runs["restorekv_budget0.1_pack4"])]
+             (share(runs["restorekv_budget0.1_pack4"], ids), "RestoreKV, evict + 4-bit (measured)", runs["restorekv_budget0.1_pack4"]),
+             (share(runs["kvzip_budget0.05_pack4"], ids), "KVzip, evict + 4-bit (measured)", runs["kvzip_budget0.05_pack4"]),
+             (share(runs["restorekv_budget0.05_pack4"], ids), "RestoreKV, evict + 4-bit (measured)", runs["restorekv_budget0.05_pack4"]),
+             (share(runs["kvzip_budget0.2_pack4"], ids), "KVzip, evict + 4-bit (measured)", runs["kvzip_budget0.2_pack4"]),
+             (share(runs["restorekv_budget0.2_pack4"], ids), "RestoreKV, evict + 4-bit (measured)", runs["restorekv_budget0.2_pack4"])]
     table += [(memory[source], f"{name} (calculated, earlier run)", load(REPO / source)) for name, source in REFERENCE]
     for size, name, run in sorted(table, key=lambda row: row[0]):
         md.append(f"| {name} | {size:.1f}% | {macro(run, ids):.2f} | {signed(paired(run, full, ids))} |")
