@@ -79,6 +79,10 @@ KVzip and RestoreKV at three budgets, same 400 records.
 | 20% | KVzip | 46.86 | 49.61 | 46.93 | +2.75 (+0.49 to +5.06) | +0.96 (-0.72 to +2.75) |
 | 20% | RestoreKV | 48.14 | 50.32 | 46.93 | +2.17 (-0.25 to +4.58) | +1.66 (-0.07 to +3.59) |
 
+![Score against measured cache size for KVzip and RestoreKV at 5%, 10% and 20%](figures/hybrid_score_vs_memory.png)
+
+The figure is made by `results/comparison/hybrid_figure.py` from the same result files.
+
 - **The hybrid's gain grows as the budget shrinks:** 2 to 3 points at 20%, 4 to 6 at 10%, 12 to 17 at 5%. At 20% the RestoreKV gain is no longer distinguishable from zero.
 - **Eviction only collapses at 5%; the hybrid does not.** Dropping 95% of the pairs costs KVzip 20 points and RestoreKV 13. With 4-bit, the same bytes hold 16% of the pairs, and RestoreKV is 1.34 below the uncompressed model, an interval that includes zero. KVzip is 3.06 below, which is a real loss.
 - **At 5%, 2-bit does as well as 4-bit.** It keeps 27% of the pairs against 16%, and the two are within 1 point for both methods.
