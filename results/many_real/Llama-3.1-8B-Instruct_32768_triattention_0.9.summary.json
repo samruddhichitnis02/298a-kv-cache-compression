@@ -1,0 +1,52 @@
+{
+  "args": {
+    "model": "meta-llama/Llama-3.1-8B-Instruct",
+    "length": 32768,
+    "data_dir": "data/real_many",
+    "press": "triattention",
+    "compression_ratio": 0.9,
+    "tasks": "narrativeqa,qmsum",
+    "per_task": null,
+    "pack_bits": null,
+    "memory_budget": null,
+    "chunk_prefill": null,
+    "compress_with_first_question": false,
+    "triattention_stats": "members/samruddhi/calibration/llama31_8b_stats_trainsplit.pt",
+    "output_dir": "results/many_real",
+    "out_tag": ""
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 5090",
+  "code_commit": "405b3aa",
+  "n_documents": 53,
+  "oom": 0,
+  "scores": {
+    "narrativeqa": 22.1,
+    "qmsum": 22.2,
+    "average": 22.15,
+    "by_question_count": {
+      "1": {
+        "score": 22.49,
+        "worst_question": 22.49,
+        "seconds_per_question": 7.527
+      },
+      "2": {
+        "score": 22.7,
+        "worst_question": 14.47,
+        "seconds_per_question": 4.283
+      },
+      "4": {
+        "score": 22.74,
+        "worst_question": 12.32,
+        "seconds_per_question": 2.71
+      },
+      "8": {
+        "score": 22.77,
+        "worst_question": 4.28,
+        "seconds_per_question": 1.644
+      }
+    },
+    "first_question": 22.49,
+    "last_question": 22.76
+  }
+}
