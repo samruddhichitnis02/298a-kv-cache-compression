@@ -4,8 +4,7 @@ The code, the result files and the sources of this report are larger than 3 MB, 
 
 | **Item** | **Location** |
 |----|----|
-| Code and result files | <https://github.com/samruddhichitnis02/298a-kv-cache-compression>, branch main at commit 7a4e283 (December 7, 2026) |
-| Report sources | Folder report/final and report/build_final_report.py, in pull request 154 of the same repository (branch aneessaheba/final-report) |
+| Code, result files and report sources | <https://github.com/aneessaheba/298a-kv-cache-compression>, branch main as of December 7, 2026. Report sources are in report/final, assembled by report/build_final_report.py |
 | Task tracking | <https://linear.app/samruddhi-chitnis/project/kv-cache-optimization-team-6-b53104cbb094> |
 | Raw data | LongBench v1, public release on Hugging Face (zai-org/LongBench); downloaded by the scripts in Data_pipeline |
 | Processed data and splits | Rebuilt from the raw archive by the steps below; split ID lists, the manifest and checksums are in Data_pipeline/processed_longbench |

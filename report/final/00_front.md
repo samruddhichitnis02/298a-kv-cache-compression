@@ -16,7 +16,7 @@ date: "December 7, 2026"
 
 Each section names who ran the experiments and who wrote it.
 
-**GitHub repository:** <https://github.com/samruddhichitnis02/298a-kv-cache-compression>
+**GitHub repository:** <https://github.com/aneessaheba/298a-kv-cache-compression>
 
 **Linear project:** <https://linear.app/samruddhi-chitnis/project/kv-cache-optimization-team-6-b53104cbb094>
 
